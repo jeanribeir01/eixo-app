@@ -1,0 +1,116 @@
+name: Release APK
+
+# EIX-97 — APK de release automático (ADR 0008). Uma tag `vX.Y.Z` enviada ao GitHub vira uma GitHub
+# Release com o APK anexado. O build roda na nuvem do EAS, no perfil `preview` do eas.json, que já tem
+# as variáveis EXPO_PUBLIC_* cadastradas e assina com a keystore que o EAS guarda (o SHA-1 dela é o
+# que está no client Android do Google Cloud: outra keystore quebraria o login com Google).
+#
+#   git tag v1.0.1 && git push origin v1.0.1
+#
+# Pelo botão "Run workflow" (workflow_dispatch) informe a tag: se ela ainda não existir, a Release cria
+# a tag no commit da branch escolhida.
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag da versão, no formato vX.Y.Z (ex.: v1.0.1)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+# Duas tags seguidas não disputam o versionCode no EAS: a segunda espera a primeira terminar.
+concurrency:
+  group: release-apk
+  cancel-in-progress: false
+
+jobs:
+  versao:
+    name: versao
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      versao: ${{ steps.tag.outputs.versao }}
+    steps:
+      # A tag chega por variável de ambiente, não interpolada no script: o texto digitado no
+      # workflow_dispatch nunca vira comando. O filtro `v*.*.*` do gatilho aceita `v1.0.1-beta`;
+      # a regex não, porque o Android só entende versão numérica no `version` do app.
+      - id: tag
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::A tag \"$TAG\" não está no formato vX.Y.Z (ex.: v1.0.1)."
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "versao=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+  # Os mesmos typecheck, lint e testes do CI de PR (ci.yml chamado como workflow reutilizável).
+  verificar:
+    name: verificar
+    uses: ./.github/workflows/ci.yml
+
+  apk:
+    name: apk
+    needs: [versao, verificar]
+    runs-on: ubuntu-latest
+    # O runner fica esperando o build na nuvem; a fila do plano gratuito do EAS pode demorar.
+    timeout-minutes: 120
+    permissions:
+      contents: write # criar a Release e a tag
+    env:
+      TAG: ${{ needs.versao.outputs.tag }}
+      VERSAO: ${{ needs.versao.outputs.versao }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # O eas-cli avalia o app.config.ts aqui no runner, e ele importa pacotes do expo.
+      - run: npm ci
+
+      # A versão do app (`version` do app.config.ts) vem do package.json. O EAS envia a pasta do projeto
+      # com as mudanças não commitadas, então o build na nuvem recebe esta versão sem commit nenhum.
+      # Variável de ambiente não serviria: o servidor do EAS avalia o app.config.ts de novo e não vê o
+      # ambiente deste runner.
+      - name: Versão do app a partir da tag
+        run: npm version "$VERSAO" --no-git-tag-version --allow-same-version
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      # --non-interactive: nada de pergunta no terminal. Sem pergunta, o EAS usa a keystore que já tem e
+      # sobe o versionCode sozinho (`autoIncrement` do perfil `preview`, versão remota no eas.json).
+      - name: Build no EAS
+        run: |
+          eas build --platform android --profile preview --non-interactive --wait --json \
+            --message "Release $TAG" > build.json
+          URL_APK=$(jq -r '.[0].artifacts.applicationArchiveUrl // .[0].artifacts.buildUrl // empty' build.json)
+          if [ -z "$URL_APK" ]; then
+            echo "::error::O EAS não devolveu o link do APK."
+            cat build.json
+            exit 1
+          fi
+          echo "URL_APK=$URL_APK" >> "$GITHUB_ENV"
+
+      - name: Baixar o APK
+        run: curl -fL --retry 3 -o "eixo-certo-$TAG.apk" "$URL_APK"
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: Eixo Certo ${{ env.TAG }}
+          # Só vale quando a tag não existe (workflow_dispatch): ela nasce no commit que foi testado.
+          target_commitish: ${{ github.sha }}
+          files: eixo-certo-${{ env.TAG }}.apk
+          fail_on_unmatched_files: true
+          generate_release_notes: true

@@ -3,6 +3,12 @@
 App mobile de **gestão financeira e controle de frota** para empresas de logística — Projeto da
 Disciplina x PIEX. Esta é a reimplementação em **React Native + Expo + Supabase**.
 
+[![Baixar APK](https://img.shields.io/github/v/release/jeanribeir01/eixo-app?label=Baixar%20APK&logo=android)](https://github.com/jeanribeir01/eixo-app/releases/latest)
+
+O APK do Android mais recente fica sempre em
+[**Releases → Latest**](https://github.com/jeanribeir01/eixo-app/releases/latest), no arquivo
+`eixo-certo-vX.Y.Z.apk` ([como instalar](#apk-de-release)).
+
 > Contexto completo, regras e arquitetura: [`.claude/CLAUDE.md`](.claude/CLAUDE.md) e [`AGENTS.md`](AGENTS.md).
 > Guia visual: [`DESIGN_CYAN.md`](DESIGN_CYAN.md).
 > Specs por US: [`.specs/features/`](.specs/features/). Decisões: [`docs/adr/`](docs/adr/) e [`.specs/STATE.md`](.specs/STATE.md).
@@ -34,6 +40,7 @@ estão em construção.
 6. [Rodar o app](#6-rodar-o-app)
    - [Rodar no celular](#rodar-no-celular)
    - [APK de release](#apk-de-release)
+   - [Como sai uma versão nova](#como-sai-uma-versão-nova)
 7. [Perfis de teste: Admin e Motorista](#7-perfis-de-teste-admin-e-motorista)
 8. [Testes, lint e typecheck](#8-testes-lint-e-typecheck)
 9. [Problemas comuns](#9-problemas-comuns)
@@ -395,18 +402,18 @@ O `EXPO_PUBLIC_LOGIN_EMAIL_HABILITADO` não entra aí: ele já vem ligado no pr�
 para o QA e a banca entrarem com as contas de teste da [seção 7](#7-perfis-de-teste-admin-e-motorista)
 sem depender do Google em cada celular.
 
-**Gerar o APK:**
+**Gerar o APK:** sai sozinho de uma tag ([Como sai uma versão nova](#como-sai-uma-versão-nova)).
+O build manual continua funcionando para testar algo sem publicar versão, mas sobe o `versionCode`
+do mesmo jeito:
 
 ```bash
 npx eas-cli@latest build --profile preview --platform android
 ```
 
-No fim, o terminal mostra o link e o QR code de instalação. O build também fica em
-[expo.dev](https://expo.dev), projeto **eixo-app** → Builds.
-
 **Instalar no celular:**
 
-1. Abra o link (ou leia o QR code com a câmera) no celular e baixe o APK.
+1. No celular, abra [Releases → Latest](https://github.com/jeanribeir01/eixo-app/releases/latest)
+   e baixe o `eixo-certo-vX.Y.Z.apk` (ou abra o link de um build manual).
 2. Permita a instalação de apps de fontes desconhecidas quando o Android pedir e instale.
 3. Abra o **Eixo Certo** e entre com o Google ou com uma conta de teste.
 
@@ -414,6 +421,40 @@ O APK de release tem o mesmo package (`com.eixocerto.app`) e o mesmo certificado
 desenvolvimento, então **um substitui o outro** no celular. Para voltar a desenvolver pelo Metro,
 reinstale o APK do perfil `development`. Pelo mesmo motivo, o login com Google usa o client
 Android do certificado do EAS que já existe ([seção 4.3](#43-client-android)).
+
+### Como sai uma versão nova
+
+Uma tag no GitHub gera o APK e publica a Release ([ADR 0008](docs/adr/0008-release-apk-github-actions-eas.md)):
+
+1. Com tudo que entra na versão já mesclado na `main`, crie e envie a tag a partir dela:
+
+   ```bash
+   git checkout main && git pull origin main
+   git tag v1.0.1
+   git push origin v1.0.1
+   ```
+
+2. O workflow **Release APK** (aba Actions) roda typecheck, lint e testes. Se algum falhar, não
+   sai APK nenhum.
+3. Passando, ele pede o build ao EAS (perfil `preview`) e espera terminar. A fila do plano gratuito
+   pode levar de 10 a 40 minutos.
+4. No fim, a Release `v1.0.1` aparece em [Releases](https://github.com/jeanribeir01/eixo-app/releases)
+   com o `eixo-certo-v1.0.1.apk` e as notas montadas a partir dos PRs. O botão **Baixar APK** do topo
+   deste README já aponta para ela.
+
+A versão do app (Conta → Versão) é o número da tag. O `versionCode` do Android o EAS sobe sozinho a
+cada build, então o APK novo **instala por cima** do anterior, sem desinstalar e sem perder a sessão.
+A tag precisa ser `vX.Y.Z`, só com números: `v1.0.1-beta` é recusada. Sem terminal, dá para disparar
+em Actions → Release APK → **Run workflow**, informando a tag: ela é criada no commit da branch
+escolhida.
+
+**Uma vez só: o token do EAS.** O workflow entra no EAS com o secret `EXPO_TOKEN` do repositório.
+Crie o token em expo.dev → Account settings → Access tokens (conta `jeanribeir01`) e cadastre em
+GitHub → Settings → Secrets and variables → Actions → **New repository secret**, nome `EXPO_TOKEN`.
+
+> **Não gere keystore nova** (`eas credentials` → remover ou trocar a keystore Android). O SHA-1 do
+> client Android no Google Cloud ([seção 4.3](#43-client-android)) é o da keystore que o EAS já
+> guarda: com outra, o login com Google para de funcionar e o APK novo não instala por cima do antigo.
 
 ### Testando o login
 
@@ -493,6 +534,8 @@ que existe.
 | Tela **Aguardando liberação** depois do login | Conta nova, ainda não aprovada | Seção 7 |
 | No Expo Go, a tela de Login não tem o botão do Google | Esperado: o Expo Go não tem o código nativo do login com Google | Entre com e-mail e senha, ou use o app de desenvolvimento ([Rodar no celular](#rodar-no-celular)) |
 | O Expo Go diz que o projeto usa um SDK incompatível | O Expo Go do celular é de outra versão do SDK | Atualize o Expo Go pela loja; o projeto está no SDK 58 |
+| O workflow Release APK falha no passo **Build no EAS** com erro de login | Secret `EXPO_TOKEN` ausente ou expirado | Gere outro token no expo.dev e atualize o secret ([Como sai uma versão nova](#como-sai-uma-versão-nova)) |
+| O workflow Release APK falha no passo **versao** | Tag fora do formato `vX.Y.Z` | Apague a tag (`git push origin :refs/tags/NOME` e `git tag -d NOME`) e crie outra no formato certo |
 | O APK de release fecha logo ao abrir | Falta variável no ambiente `preview` do EAS: o app valida `EXPO_PUBLIC_*` na abertura e para se alguma estiver ausente | `npx eas-cli@latest env:list --environment preview`, cadastre a que faltar ([APK de release](#apk-de-release)) e gere o APK de novo |
 | O app no celular não acha o Metro | Celular em outra rede, ou firewall do Windows bloqueando a porta 8081 | Mesma rede Wi-Fi; libere o Node.js no firewall (rede privada). Com cabo: `adb reverse tcp:8081 tcp:8081` |
 | App fecha ao abrir uma tela depois de um `git pull` | Entrou uma biblioteca nativa nova e o app instalado é o antigo | `npm install` e `npx expo run:android` de novo |

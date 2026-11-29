@@ -5,6 +5,8 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # O Release APK (release-apk.yml) roda estes mesmos jobs antes de gerar o APK.
+  workflow_call:
 
 jobs:
   typecheck:
