@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do usuário · Eixo Certo</title>
+<meta name="description" content="Como usar o Eixo Certo no dia a dia: viagens, caixa, frota, usuários e relatórios, passo a passo.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 79 79'%3E%3Cpath fill='%233398e1' d='M61.54 0a17.2 17.2 0 1 0 0 34.4 17.2 17.2 0 0 0 0-34.4Zm0 24.44a7.24 7.24 0 1 1 0-14.48 7.24 7.24 0 0 1 0 14.48ZM23.53 31.68a23.53 23.53 0 1 0 0 47.06 23.53 23.53 0 0 0 0-47.06Zm0 33.48a9.96 9.96 0 1 1 0-19.92 9.96 9.96 0 0 1 0 19.92Z'/%3E%3Cpath stroke='%233398e1' stroke-width='9' stroke-linecap='round' d='M51.59 26.25 34.12 43.71'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <button class="botao botao--icone so-celular" id="abrir-indice" type="button" aria-controls="indice" aria-expanded="false" aria-label="Abrir o índice">
+    <i data-icone="menu"></i>
+  </button>
+  <a class="marca" href="#inicio" aria-label="Eixo Certo, início do manual">
+    <svg viewBox="0 0 78.74 78.74" aria-hidden="true"><path fill="var(--accent-edge)" d="M61.54 0c-9.5 0-17.2 7.7-17.2 17.2s7.7 17.2 17.2 17.2 17.2-7.7 17.2-17.2S71.04 0 61.54 0Zm0 24.44c-4 0-7.24-3.24-7.24-7.24s3.24-7.24 7.24-7.24 7.24 3.24 7.24 7.24-3.24 7.24-7.24 7.24ZM23.53 31.68C10.54 31.68 0 42.21 0 55.21s10.54 23.53 23.53 23.53 23.53-10.54 23.53-23.53-10.54-23.53-23.53-23.53Zm0 33.48c-5.5 0-9.96-4.46-9.96-9.96s4.46-9.96 9.96-9.96 9.96 4.46 9.96 9.96-4.46 9.96-9.96 9.96Z"/><path fill="none" stroke="var(--accent-edge)" stroke-linecap="round" stroke-width="9" d="M51.59 26.25 34.12 43.71"/></svg>
+    <span><b>Eixo Certo</b><small>Manual do usuário</small></span>
+  </a>
+  <div class="busca" role="search">
+    <i data-icone="buscar"></i>
+    <label class="sr" for="busca">Buscar no manual</label>
+    <input id="busca" type="search" placeholder="Buscar: hodômetro, comprovante, dívida…" autocomplete="off">
+    <kbd aria-hidden="true">/</kbd>
+  </div>
+  <a class="botao botao--mapa" href="../mapa/" title="Mapa de arquitetura (para quem desenvolve o app)">
+    <i data-icone="mapa"></i><span>Mapa do app</span>
+  </a>
+</header>
+
+<div class="layout">
+  <nav class="indice" id="indice" aria-label="Índice do manual">
+    <h2>Capítulos</h2>
+    <ol>
+      <li><a href="#primeiros-passos"><span class="num">1</span>Primeiros passos</a>
+        <ol>
+          <li><a href="#entrar">Entrar com Google</a></li>
+          <li><a href="#aprovacao">Aguardar a aprovação</a></li>
+          <li><a href="#o-que-cada-perfil-ve">O que cada perfil vê</a></li>
+        </ol>
+      </li>
+      <li><a href="#motorista"><span class="num">2</span>Motorista</a>
+        <ol>
+          <li><a href="#abrir-viagem">Abrir uma viagem</a></li>
+          <li><a href="#finalizar-viagem">Finalizar a viagem</a></li>
+          <li><a href="#sem-internet">Usar sem internet</a></li>
+        </ol>
+      </li>
+      <li><a href="#financeiro"><span class="num">3</span>Financeiro</a>
+        <ol>
+          <li><a href="#lancar">Lançar entrada ou saída</a></li>
+          <li><a href="#vincular-viagem">Lançamentos de uma viagem</a></li>
+          <li><a href="#dividas">Dívidas parceladas</a></li>
+          <li><a href="#saldo">Saldo e projeção</a></li>
+        </ol>
+      </li>
+      <li><a href="#gestor-frota"><span class="num">4</span>Gestor de Frota</a>
+        <ol>
+          <li><a href="#frota-agora">A aba Frota</a></li>
+          <li><a href="#manutencao">Registrar manutenção</a></li>
+          <li><a href="#veiculos-rotas">Veículos e rotas</a></li>
+          <li><a href="#revisar-viagem">Revisar uma viagem</a></li>
+        </ol>
+      </li>
+      <li><a href="#admin"><span class="num">5</span>Administrador</a>
+        <ol>
+          <li><a href="#aprovar-usuarios">Aprovar e trocar perfil</a></li>
+          <li><a href="#cadastros">Categorias e formas de pagamento</a></li>
+          <li><a href="#desativar">Desativar e reativar</a></li>
+        </ol>
+      </li>
+      <li><a href="#relatorios"><span class="num">6</span>Início e relatórios</a>
+        <ol>
+          <li><a href="#inicio-indicadores">A tela Início</a></li>
+          <li><a href="#graficos-ranking">Gráficos e ranking</a></li>
+          <li><a href="#exportar">Exportar relatório</a></li>
+        </ol>
+      </li>
+      <li><a href="#ajuda"><span class="num">7</span>Ajuda</a>
+        <ol>
+          <li><a href="#perguntas">Perguntas frequentes</a></li>
+          <li><a href="#deu-erro">Deu erro, e agora?</a></li>
+        </ol>
+      </li>
+    </ol>
+    <p class="indice-rodape">Cada tarefa aponta para o fluxo do <a href="../mapa/">mapa do app</a> de onde veio (F01 a F14).</p>
+  </nav>
+
+  <main class="conteudo" id="conteudo">
+    <section class="capa" id="inicio" aria-labelledby="titulo-manual">
+      <p class="sobretitulo">Manual do usuário · Eixo Certo</p>
+      <h1 id="titulo-manual">Caixa, frota e viagens no <span class="destaque">dia a dia</span></h1>
+      <p class="lead">O que fazer no aplicativo, passo a passo, para cada pessoa da transportadora. Os tutoriais mostram o celular em movimento: veja o toque, o campo sendo preenchido e o aviso de que deu certo.</p>
+      <ul class="perfis" aria-label="Comece pelo seu perfil">
+        <li><a class="perfil" href="#motorista"><span class="circulo"><i data-icone="viagens"></i></span><span><b>Sou motorista</b>Abrir e finalizar a viagem, mesmo sem sinal na estrada.</span></a></li>
+        <li><a class="perfil" href="#financeiro"><span class="circulo"><i data-icone="financeiro"></i></span><span><b>Cuido do financeiro</b>Entradas, saídas, comprovantes, dívidas e o saldo.</span></a></li>
+        <li><a class="perfil" href="#gestor-frota"><span class="circulo"><i data-icone="frota"></i></span><span><b>Cuido da frota</b>Veículos, rotas, manutenção e viagens para revisar.</span></a></li>
+        <li><a class="perfil" href="#admin"><span class="circulo"><i data-icone="usuarios"></i></span><span><b>Sou administrador</b>Quem entra no app, com qual perfil, e os cadastros.</span></a></li>
+      </ul>
+      <ul class="como-ler" aria-label="Como ler este manual">
+        <li><i data-icone="play"></i>Os tutoriais começam sozinhos quando aparecem na tela. Pause ou repita quando quiser.</li>
+        <li><i data-icone="buscar"></i>Tecle <kbd>/</kbd> para buscar.</li>
+      </ul>
+    </section>
+
+    <!-- 1 ─────────────────────────────────────────────── -->
+    <section class="capitulo" id="primeiros-passos" data-fluxos="F01 F02 F13" aria-labelledby="c1">
+      <header class="capitulo-cabeca">
+        <span class="capitulo-num">Capítulo 1</span>
+        <h2 id="c1">Primeiros passos</h2>
+        <p>Como entrar no aplicativo pela primeira vez e o que aparece para você, de acordo com o seu trabalho.</p>
+        <div class="selos"><span class="selo selo--perfil">Todos os perfis</span></div>
+      </header>
+
+      <article class="tarefa" id="entrar" data-fluxo="F01">
+        <h3>Entrar com Google <a class="origem" href="../mapa/#fluxo-F01">Fluxo F01 no mapa</a></h3>
+        <p>O Eixo Certo usa a sua conta Google. Não existe senha nova para decorar.</p>
+        <ol class="passos">
+          <li>Abra o aplicativo <strong>Eixo Certo</strong> no celular.</li>
+          <li>Toque em <strong>Continuar com Google</strong>.</li>
+          <li>Escolha a conta Google que você usa no trabalho.</li>
+          <li>Pronto: o app abre na sua primeira aba. Você continua conectado nas próximas vezes, até tocar em <strong>Sair da conta</strong> na aba Conta.</li>
+        </ol>
+        <aside class="nota"><i data-icone="dica"></i><div><b>Recebeu um e-mail e uma senha da empresa?</b><p>Use os campos de e-mail e senha abaixo do botão do Google e toque em <strong>Entrar</strong>.</p></div></aside>
+      </article>
+
+      <article class="tarefa" id="aprovacao" data-fluxo="F02">
+        <h3>Aguardar a aprovação <a class="origem" href="../mapa/#fluxo-F02">Fluxo F02 no mapa</a></h3>
+        <p>No primeiro acesso, a sua conta é criada, mas ainda sem acesso aos dados da empresa. A tela mostra <strong>Falta liberar seu acesso</strong>.</p>
+        <ol class="passos">
+          <li>Avise o administrador da empresa de que você entrou no app.</li>
+          <li>Ele aprova a sua conta e escolhe o seu perfil (veja o <a href="#aprovar-usuarios">capítulo 5</a>).</li>
+          <li>Toque em <strong>Verificar aprovação</strong>. Quando o acesso estiver liberado, o app abre normalmente.</li>
+        </ol>
+        <aside class="nota nota--aviso"><i data-icone="alerta"></i><div><b>Apareceu “Seu acesso foi bloqueado”?</b><p>A conta existe, mas o administrador bloqueou o acesso. Fale com ele: só ele pode desbloquear.</p></div></aside>
+      </article>
+
+      <article class="tarefa" id="o-que-cada-perfil-ve" data-fluxo="F13">
+        <h3>O que cada perfil vê <a class="origem" href="../mapa/#fluxo-F13">Fluxo F13 no mapa</a></h3>
+        <p>As abas na parte de baixo da tela mudam conforme o seu perfil. Se uma área não aparece para você, é porque ela não faz parte do seu trabalho, e não um defeito.</p>
+        <table class="tabela">
+          <caption>Abas da barra inferior por perfil</caption>
+          <thead><tr><th scope="col">Perfil</th><th scope="col">Abas</th><th scope="col">Para quê</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Administrador</th><td><span class="abas"><span class="selo">Início</span><span class="selo">Caixa</span><span class="selo">Frota</span><span class="selo">Relatórios</span><span class="selo">Conta</span></span></td><td>Tudo, inclusive aprovar e bloquear usuários.</td></tr>
+            <tr><th scope="row">Financeiro</th><td><span class="abas"><span class="selo">Início</span><span class="selo">Caixa</span><span class="selo">Relatórios</span><span class="selo">Conta</span></span></td><td>Caixa, dívidas, categorias e relatórios financeiros.</td></tr>
+            <tr><th scope="row">Gestor de Frota</th><td><span class="abas"><span class="selo">Início</span><span class="selo">Frota</span><span class="selo">Viagens</span><span class="selo">Relatórios</span><span class="selo">Conta</span></span></td><td>Veículos, rotas, viagens e manutenções.</td></tr>
+            <tr><th scope="row">Motorista</th><td><span class="abas"><span class="selo">Viagens</span><span class="selo">Conta</span></span></td><td>Só as próprias viagens e o hodômetro.</td></tr>
+          </tbody>
+        </table>
+        <p>Na aba <strong>Início</strong>, o bloco <strong>Pede atenção</strong> junta o que precisa da sua ação hoje: contas que vencem nos próximos 7 dias, pessoas esperando aprovação, manutenções abertas e viagens para revisar. Toque num item para ir direto ao assunto.</p>
+      </article>
+    </section>
+
+    <!-- 2 ─────────────────────────────────────────────── -->
+    <section class="capitulo" id="motorista" data-fluxos="F07 F08 F09" aria-labelledby="c2">
+      <header class="capitulo-cabeca">
+        <span class="capitulo-num">Capítulo 2</span>
+        <h2 id="c2">Motorista</h2>
+        <p>Tudo acontece na aba <strong>Viagens</strong>: abrir a viagem ao sair com o caminhão e finalizar ao chegar, com o número do hodômetro do painel.</p>
+        <div class="selos"><span class="selo selo--perfil">Motorista</span><span class="selo">Também: Gestor de Frota e Administrador</span></div>
+      </header>
+
+      <article class="tarefa" id="abrir-viagem" data-fluxo="F07">
+        <h3>Abrir uma viagem <a class="origem" href="../mapa/#fluxo-F07">Fluxo F07 no mapa</a></h3>
+        <p>Abra a viagem antes de sair do pátio. Não precisa de internet: o celular guarda a viagem e envia quando o sinal voltar.</p>
+        <figure class="tutorial" data-tutorial="abrir-viagem" aria-labelledby="t1">
+          <figcaption id="t1"><i data-icone="play"></i>Tutorial: abrir uma viagem sem internet <span class="selo selo--perfil">Motorista</span></figcaption>
+          <div class="tutorial-lado">
+            <ol class="tutorial-passos">
+              <li>Na aba <strong>Viagens</strong>, toque em <strong>Abrir viagem</strong>.</li>
+              <li>Escolha o <strong>veículo</strong> e a <strong>rota</strong> da viagem.</li>
+              <li>Digite o <strong>hodômetro inicial</strong>, igual ao número do painel.</li>
+              <li>Toque em <strong>Abrir viagem</strong>. Sem internet, a viagem fica guardada no celular.</li>
+              <li>Quando o sinal volta, o envio é automático e o aviso muda para <strong>Tudo enviado</strong>.</li>
+            </ol>
+          </div>
+        </figure>
+        <aside class="nota"><i data-icone="dica"></i><div><b>Confira a placa antes de sair</b><p>O hodômetro inicial não pode ser menor que o último número registrado para aquele caminhão. Se o app reclamar, confira se escolheu o veículo certo.</p></div></aside>
+      </article>
+
+      <article class="tarefa" id="finalizar-viagem" data-fluxo="F08">
+        <h3>Finalizar a viagem <a class="origem" href="../mapa/#fluxo-F08">Fluxo F08 no mapa</a></h3>
+        <p>Ao chegar, informe o hodômetro final. O app calcula quantos quilômetros você rodou antes de você confirmar.</p>
+        <figure class="tutorial" data-tutorial="finalizar-viagem" aria-labelledby="t2">
+          <figcaption id="t2"><i data-icone="play"></i>Tutorial: finalizar a viagem com o hodômetro <span class="selo selo--perfil">Motorista</span></figcaption>
+          <div class="tutorial-lado">
+            <ol class="tutorial-passos">
+              <li>No cartão <strong>Sua viagem</strong>, toque em <strong>Finalizar viagem</strong>.</li>
+              <li>Digite o <strong>hodômetro final</strong>. O app mostra os km rodados nesta viagem.</li>
+              <li>Toque em <strong>Finalizar viagem</strong> e confira os km na folha que sobe.</li>
+              <li>Toque em <strong>Finalizar</strong>. A viagem aparece em <strong>Suas viagens</strong> como concluída.</li>
+            </ol>
+          </div>
+        </figure>
+        <aside class="nota nota--aviso"><i data-icone="alerta"></i><div><b>“Confira o hodômetro final”</b><p>Aparece quando os km ficam muito acima do esperado para a rota, o que costuma ser um dígito a mais. Se o painel mostra mesmo esse número (um desvio, por exemplo), pode finalizar.</p></div></aside>
+        <p>Também dá para finalizar tocando na viagem em <strong>Suas viagens</strong>: abre o detalhe da viagem, com o botão <strong>Finalizar viagem</strong> no fim da tela.</p>
+      </article>
+
+      <article class="tarefa" id="sem-internet" data-fluxo="F09">
+        <h3>Usar sem internet e entender o envio pendente <a class="origem" href="../mapa/#fluxo-F09">Fluxo F09 no mapa</a></h3>
+        <p>Na estrada o sinal some. Abrir e finalizar viagem continua funcionando: o que você registra fica guardado no celular e é enviado sozinho quando a conexão volta. O aviso no topo da aba Viagens diz em que pé está:</p>
+        <ul class="lista">
+          <li><strong>Sem internet · 1 registro aguardando envio</strong>: está guardado no celular. Pode continuar usando o app.</li>
+          <li><strong>Enviando 1 registro</strong>: a conexão voltou e o envio começou.</li>
+          <li><strong>Tudo enviado</strong>: a empresa já recebeu o que você registrou.</li>
+          <li><strong>Envio pausado</strong> ou <strong>1 registro não foi enviado</strong>: o app tenta de novo sozinho. Se tiver pressa, toque em <strong>Tentar enviar agora</strong>.</li>
+          <li><strong>1 registro em revisão</strong>: o gestor vai conferir um número que não bateu. Seus dados continuam guardados no celular, e você não precisa fazer nada.</li>
+        </ul>
+        <aside class="nota nota--aviso"><i data-icone="alerta"></i><div><b>Antes de sair da conta ou trocar de celular</b><p>Espere o aviso <strong>Tudo enviado</strong>. Assim você tem certeza de que nada ficou só no aparelho.</p></div></aside>
+      </article>
+    </section>
+
+    <!-- 3 ─────────────────────────────────────────────── -->
+    <section class="capitulo" id="financeiro" data-fluxos="F03 F04 F05 F10" aria-labelledby="c3">
+      <header class="capitulo-cabeca">
+        <span class="capitulo-num">Capítulo 3</span>
+        <h2 id="c3">Financeiro</h2>
+        <p>A aba <strong>Caixa</strong> mostra como o mês vai fechar e o que vence nos próximos dias. Embaixo ficam os atalhos: Movimentações, Saldo e projeção, Dívidas, Lançamentos por viagem e os cadastros.</p>
+        <div class="selos"><span class="selo selo--perfil">Financeiro</span><span class="selo">Também: Administrador</span></div>
+      </header>
+
+      <article class="tarefa" id="lancar" data-fluxo="F03">
+        <h3>Lançar uma entrada ou saída com comprovante <a class="origem" href="../mapa/#fluxo-F03">Fluxo F03 no mapa</a></h3>
+        <p>Toda despesa e todo recebimento entram como uma <strong>movimentação</strong>. Anexe a foto do comprovante para ter tudo num lugar só.</p>
+        <figure class="tutorial" data-tutorial="lancar-saida" aria-labelledby="t3">
+          <figcaption id="t3"><i data-icone="play"></i>Tutorial: lançar uma saída com comprovante <span class="selo selo--perfil">Financeiro</span></figcaption>
+          <div class="tutorial-lado">
+            <ol class="tutorial-passos">
+              <li>Na aba <strong>Caixa</strong>, toque em <strong>Nova movimentação</strong>.</li>
+              <li>Deixe <strong>Saída</strong> marcado e preencha a <strong>descrição</strong> e o <strong>valor</strong>.</li>
+              <li>Escolha a <strong>categoria</strong> e a <strong>forma de pagamento</strong>.</li>
+              <li>Se a despesa é de uma viagem, escolha a viagem em <strong>Viagem (opcional)</strong>. Depois, informe a <strong>data de vencimento</strong>.</li>
+              <li>Toque em <strong>Anexar comprovante</strong> e escolha <strong>Câmera</strong> ou <strong>Galeria</strong>.</li>
+              <li>Toque em <strong>Salvar movimentação</strong>. O aviso <strong>Movimentação registrada.</strong> confirma.</li>
+            </ol>
+          </div>
+        </figure>
+        <ul class="lista">
+          <li><strong>Situação:</strong> marque <strong>Pago</strong> se o dinheiro já saiu (ou entrou) e informe a data do pagamento. Deixe <strong>Pendente</strong> para o que ainda vai vencer: ele aparece em <strong>Próximos vencimentos</strong>.</li>
+          <li><strong>Combustível de uma viagem:</strong> o app pede também a quantidade de litros.</li>
+          <li><strong>Corrigir ou excluir:</strong> em <strong>Movimentações</strong>, toque no lançamento para editar. Para excluir, use o botão de mais opções da linha; o app pergunta antes, porque a exclusão não pode ser desfeita.</li>
+        </ul>
+      </article>
+
+      <article class="tarefa" id="vincular-viagem" data-fluxo="F10">
+        <h3>Ver os lançamentos de uma viagem <a class="origem" href="../mapa/#fluxo-F10">Fluxo F10 no mapa</a></h3>
+        <p>Frete, combustível e pedágio ligados a uma viagem mostram se ela deu lucro.</p>
+        <ol class="passos">
+          <li>Na aba <strong>Caixa</strong>, toque em <strong>Lançamentos por viagem</strong>.</li>
+          <li>Toque na viagem. A tela mostra as entradas, as saídas e o total.</li>
+          <li>Lançou na viagem errada? Toque em <strong>Desvincular</strong> no lançamento. Ele continua no caixa, só sem a viagem.</li>
+        </ol>
+        <aside class="nota"><i data-icone="dica"></i><div><b>Do formulário para a viagem</b><p>Num lançamento já salvo com viagem, o botão <strong>Ver viagem</strong> leva direto aos lançamentos dela.</p></div></aside>
+      </article>
+
+      <article class="tarefa" id="dividas" data-fluxo="F04">
+        <h3>Criar e excluir uma dívida parcelada <a class="origem" href="../mapa/#fluxo-F04">Fluxo F04 no mapa</a></h3>
+        <p>Financiamento do caminhão, empréstimo, compra parcelada: crie todas as parcelas de uma vez. Cada uma vira uma saída pendente no caixa, com o vencimento certo.</p>
+        <ol class="passos">
+          <li>Na aba <strong>Caixa</strong>, toque em <strong>Dívidas</strong> e depois em <strong>Nova dívida</strong>.</li>
+          <li>Preencha a descrição, a categoria, a forma de pagamento, a <strong>quantidade de parcelas</strong> (de 1 a 120), o <strong>valor por parcela</strong> e o <strong>primeiro vencimento</strong>.</li>
+          <li>Confira o resumo do parcelamento que aparece antes do botão.</li>
+          <li>Toque em <strong>Criar dívida e parcelas</strong>. Ou todas as parcelas são criadas, ou nenhuma: nunca fica pela metade.</li>
+        </ol>
+        <p>Para excluir, abra a dívida e toque em <strong>Excluir dívida</strong> no fim da tela. A folha que sobe diz o que vai acontecer: as parcelas em aberto são apagadas e as já pagas continuam no caixa.</p>
+      </article>
+
+      <article class="tarefa" id="saldo" data-fluxo="F05">
+        <h3>Ler o saldo e a projeção <a class="origem" href="../mapa/#fluxo-F05">Fluxo F05 no mapa</a></h3>
+        <ul class="lista">
+          <li><strong>Resultado previsto do mês</strong> (aba Caixa): quanto já entrou e saiu, comparado com o previsto. “Falta receber” e “Tudo pago” dizem o que ainda está pendente. Conta que venceu e não foi paga entra no mês atual.</li>
+          <li><strong>Próximos vencimentos</strong>: os cinco pagamentos e recebimentos mais próximos. Os já vencidos aparecem numa linha só, “N vencidos sem baixa”; toque nela para ver todos.</li>
+          <li><strong>Saldo e projeção</strong> (atalho na aba Caixa): o saldo de hoje e a previsão dos próximos 12 meses, também por ano. Se o saldo ficar negativo em algum mês, um aviso diz qual.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 4 ─────────────────────────────────────────────── -->
+    <section class="capitulo" id="gestor-frota" data-fluxos="F06 F08 F12" aria-labelledby="c4">
+      <header class="capitulo-cabeca">
+        <span class="capitulo-num">Capítulo 4</span>
+        <h2 id="c4">Gestor de Frota</h2>
+        <p>A aba <strong>Frota</strong> responde o que cada caminhão está fazendo agora. A aba <strong>Viagens</strong> mostra todas as viagens, com filtros.</p>
+        <div class="selos"><span class="selo selo--perfil">Gestor de Frota</span><span class="selo">Também: Administrador</span></div>
+      </header>
+
+      <article class="tarefa" id="frota-agora" data-fluxo="F06">
+        <h3>A aba Frota <a class="origem" href="../mapa/#fluxo-F06">Fluxo F06 no mapa</a></h3>
+        <ul class="lista">
+          <li>No topo, quantos veículos estão <strong>na estrada</strong>, <strong>disponíveis</strong> e <strong>na oficina</strong>.</li>
+          <li>Em <strong>Veículos agora</strong>, uma linha por caminhão: “Na estrada · Campinas → Belo Horizonte”, “Na oficina há 8 dias”, “Parado há 10 dias”. Os parados há mais tempo vêm primeiro, porque custam sem gerar frete.</li>
+          <li>Toque num veículo para ver o detalhe dele, com as manutenções em aberto e concluídas.</li>
+        </ul>
+      </article>
+
+      <article class="tarefa" id="manutencao" data-fluxo="F06">
+        <h3>Registrar e concluir uma manutenção <a class="origem" href="../mapa/#fluxo-F06">Fluxo F06 no mapa</a></h3>
+        <p>Ao registrar a manutenção, a despesa entra no caixa junto e o veículo passa a aparecer <strong>Em manutenção</strong>. Ninguém precisa lançar duas vezes.</p>
+        <figure class="tutorial" data-tutorial="registrar-manutencao" aria-labelledby="t4">
+          <figcaption id="t4"><i data-icone="play"></i>Tutorial: registrar uma manutenção <span class="selo selo--perfil">Gestor de Frota</span></figcaption>
+          <div class="tutorial-lado">
+            <ol class="tutorial-passos">
+              <li>Na aba <strong>Frota</strong>, toque em <strong>Manutenções</strong>.</li>
+              <li>Toque em <strong>Nova manutenção</strong>.</li>
+              <li>Escolha o <strong>veículo</strong> e descreva o serviço.</li>
+              <li>Informe o <strong>valor total</strong> e a <strong>forma de pagamento</strong>.</li>
+              <li>Toque em <strong>Registrar manutenção</strong>. O veículo aparece <strong>Em manutenção</strong>.</li>
+              <li>Quando o caminhão sair da oficina, toque em <strong>Concluir</strong>. Ele volta a ficar disponível.</li>
+            </ol>
+          </div>
+        </figure>
+      </article>
+
+      <article class="tarefa" id="veiculos-rotas" data-fluxo="F12">
+        <h3>Cadastrar veículos e rotas <a class="origem" href="../mapa/#fluxo-F12">Fluxo F12 no mapa</a></h3>
+        <ol class="passos">
+          <li>Na aba <strong>Frota</strong>, toque em <strong>Veículos</strong> (ou <strong>Rotas</strong>).</li>
+          <li>Toque em <strong>Novo veículo</strong> (ou <strong>Nova rota</strong>) e preencha. A placa aceita o padrão antigo e o Mercosul.</li>
+          <li>Para mudar um veículo, toque nele e depois em <strong>Editar veículo</strong>. Uma rota abre direto no Editar.</li>
+        </ol>
+        <p>Veículo vendido ou rota que não é mais feita? <a href="#desativar">Desative</a> em vez de apagar: o histórico continua. Um veículo <strong>em viagem</strong> ou <strong>em manutenção</strong> não pode ser desativado; a tela explica o motivo.</p>
+      </article>
+
+      <article class="tarefa" id="revisar-viagem" data-fluxo="F08">
+        <h3>Revisar uma viagem com hodômetro em conflito <a class="origem" href="../mapa/#fluxo-F08">Fluxo F08 no mapa</a></h3>
+        <p>Às vezes o número que o motorista registrou sem internet não bate com o que já estava gravado, por exemplo um hodômetro menor que o da viagem anterior. Essa viagem não é gravada como veio: ela vai para a sua lista de revisões.</p>
+        <ol class="passos">
+          <li>Toque em <strong>Viagens para revisar</strong> no <strong>Pede atenção</strong> do Início, ou no aviso da aba Viagens.</li>
+          <li>Leia o motivo em destaque e, se precisar, ligue para o motorista para conferir o painel.</li>
+          <li>Escreva uma <strong>observação</strong> (opcional) e toque em <strong>Resolver revisão</strong> ou <strong>Descartar revisão</strong>. A folha que sobe pede a confirmação.</li>
+        </ol>
+        <aside class="nota"><i data-icone="dica"></i><div><b>O que muda no celular do motorista?</b><p>Nada é apagado no aparelho dele. A decisão fica registrada, e o aviso “em revisão” some para ele.</p></div></aside>
+      </article>
+    </section>
+
+    <!-- 5 ─────────────────────────────────────────────── -->
+    <section class="capitulo" id="admin" data-fluxos="F02 F12" aria-labelledby="c5">
+      <header class="capitulo-cabeca">
+        <span class="capitulo-num">Capítulo 5</span>
+        <h2 id="c5">Administrador</h2>
+        <p>O administrador decide quem entra no app e com qual perfil, e cuida dos cadastros usados em todo lugar.</p>
+        <div class="selos"><span class="selo selo--perfil">Administrador</span></div>
+      </header>
+
+      <article class="tarefa" id="aprovar-usuarios" data-fluxo="F02">
+        <h3>Aprovar usuários e trocar o perfil <a class="origem" href="../mapa/#fluxo-F02">Fluxo F02 no mapa</a></h3>
+        <p>Quem entra pela primeira vez começa como <strong>Motorista</strong>, o perfil que vê menos coisas, e só acessa os dados depois da sua aprovação.</p>
+        <figure class="tutorial" data-tutorial="aprovar-usuario" aria-labelledby="t5">
+          <figcaption id="t5"><i data-icone="play"></i>Tutorial: aprovar uma pessoa e escolher o perfil <span class="selo selo--perfil">Administrador</span></figcaption>
+          <div class="tutorial-lado">
+            <ol class="tutorial-passos">
+              <li>Na aba <strong>Conta</strong>, toque em <strong>Usuários</strong>.</li>
+              <li>Em <strong>Aguardando aprovação</strong>, toque em <strong>Aprovar</strong> ao lado da pessoa.</li>
+              <li>Para mudar o perfil, toque no nome dela em <strong>Equipe</strong>.</li>
+              <li>Escolha o perfil em <strong>Perfil de acesso</strong> e toque em <strong>Salvar perfil</strong>.</li>
+            </ol>
+          </div>
+        </figure>
+        <ul class="lista">
+          <li><strong>Recusar</strong> ou <strong>Bloquear acesso</strong> tira o acesso da pessoa sem apagar o que ela já registrou. Para devolver, use <strong>Desbloquear acesso</strong>.</li>
+          <li>Você não pode mudar o seu próprio perfil nem bloquear a si mesmo: peça a outro administrador.</li>
+        </ul>
+      </article>
+
+      <article class="tarefa" id="cadastros" data-fluxo="F12">
+        <h3>Categorias e formas de pagamento <a class="origem" href="../mapa/#fluxo-F12">Fluxo F12 no mapa</a></h3>
+        <p>As <strong>categorias</strong> organizam o caixa (Frete, Combustível, Pedágio, Manutenção…), separadas em Saídas e Entradas. As <strong>formas de pagamento</strong> dizem como o dinheiro passou (Pix, boleto, cartão, TED).</p>
+        <ol class="passos">
+          <li>Na aba <strong>Conta</strong> (ou nos atalhos da aba Caixa), toque em <strong>Categorias</strong> ou <strong>Formas de pagamento</strong>.</li>
+          <li>Toque em <strong>Nova categoria</strong> (ou <strong>Nova forma de pagamento</strong>), preencha e salve.</li>
+          <li>Para renomear, toque na linha. Use a busca no topo quando a lista crescer.</li>
+        </ol>
+        <aside class="nota nota--aviso"><i data-icone="alerta"></i><div><b>Cuidado ao renomear “Manutenção” e “Combustível”</b><p>O app usa esses nomes para lançar a despesa da manutenção sozinho e para pedir os litros no combustível de viagem. Mantenha os dois nomes como estão.</p></div></aside>
+        <p>As formas que já vêm com o app ficam no grupo <strong>Padrão do sistema</strong>; as que a empresa criou, em <strong>Cadastradas pela empresa</strong>.</p>
+      </article>
+
+      <article class="tarefa" id="desativar" data-fluxo="F12">
+        <h3>Desativar e reativar <a class="origem" href="../mapa/#fluxo-F12">Fluxo F12 no mapa</a></h3>
+        <p>Nada é apagado de verdade. Ao <strong>desativar</strong> uma categoria, forma de pagamento, rota ou veículo, ele some das escolhas novas, mas continua nos lançamentos antigos. O jeito é o mesmo nas quatro telas.</p>
+        <figure class="tutorial" data-tutorial="desativar-categoria" aria-labelledby="t6">
+          <figcaption id="t6"><i data-icone="play"></i>Tutorial: desativar e reativar uma categoria <span class="selo selo--perfil">Administrador</span></figcaption>
+          <div class="tutorial-lado">
+            <ol class="tutorial-passos">
+              <li>Em <strong>Categorias</strong>, toque na categoria que não é mais usada.</li>
+              <li>No fim da tela, toque em <strong>Desativar categoria</strong>.</li>
+              <li>Se foi engano, toque em <strong>Desfazer</strong> no aviso que aparece embaixo.</li>
+              <li>Desativada, ela vai para o grupo <strong>Desativadas</strong>, no fim da lista. Toque nele para ver os nomes.</li>
+              <li>Para trazer de volta, abra a categoria e toque em <strong>Reativar categoria</strong>.</li>
+            </ol>
+          </div>
+        </figure>
+      </article>
+    </section>
+
+    <!-- 6 ─────────────────────────────────────────────── -->
+    <section class="capitulo" id="relatorios" data-fluxos="F13 F11 F14" aria-labelledby="c6">
+      <header class="capitulo-cabeca">
+        <span class="capitulo-num">Capítulo 6</span>
+        <h2 id="c6">Início e relatórios</h2>
+        <p>Os números da empresa, prontos: a tela Início para o dia e a aba Relatórios para comparar períodos e enviar à contabilidade.</p>
+        <div class="selos"><span class="selo selo--perfil">Administrador</span><span class="selo selo--perfil">Financeiro</span><span class="selo selo--perfil">Gestor de Frota</span></div>
+      </header>
+
+      <article class="tarefa" id="inicio-indicadores" data-fluxo="F13">
+        <h3>A tela Início <a class="origem" href="../mapa/#fluxo-F13">Fluxo F13 no mapa</a></h3>
+        <ul class="lista">
+          <li><strong>Administrador e Financeiro:</strong> o saldo de hoje, com o que entrou e saiu no mês, atalhos (Lançar, Dívidas, Categorias, Pagamentos), o <strong>Pede atenção</strong> e as três últimas movimentações.</li>
+          <li><strong>Gestor de Frota:</strong> as viagens na estrada agora, os veículos por situação e o que pede atenção (viagens para revisar, manutenções abertas).</li>
+          <li>Puxe a tela para baixo para atualizar.</li>
+        </ul>
+      </article>
+
+      <article class="tarefa" id="graficos-ranking" data-fluxo="F11">
+        <h3>Gráficos e ranking de eficiência <a class="origem" href="../mapa/#fluxo-F11">Fluxo F11 no mapa</a> <a class="origem" href="../mapa/#fluxo-F14">Fluxo F14 no mapa</a></h3>
+        <ol class="passos">
+          <li>Na aba <strong>Relatórios</strong>, escolha o período: <strong>Mês</strong>, <strong>Ano</strong> ou <strong>Período</strong> (até um ano). Ele vale para a tela toda.</li>
+          <li><strong>Entradas e saídas</strong> (Administrador e Financeiro): barras por mês, entrada em verde e saída em vermelho, e a rosca das despesas por categoria.</li>
+          <li><strong>Ranking de eficiência</strong>: as 3 rotas mais lucrativas e os 3 veículos com maior custo por km, contando só as viagens finalizadas no período.</li>
+        </ol>
+        <aside class="nota"><i data-icone="dica"></i><div><b>Ranking vazio?</b><p>“Ainda sem dados para ranquear” aparece quando nenhuma viagem foi finalizada no período escolhido. Escolha outro período.</p></div></aside>
+      </article>
+
+      <article class="tarefa" id="exportar" data-fluxo="F14">
+        <h3>Exportar o relatório <a class="origem" href="../mapa/#fluxo-F14">Fluxo F14 no mapa</a></h3>
+        <p>Envie as transações do período para a contabilidade, em planilha ou PDF, pelo aplicativo que você já usa no celular.</p>
+        <figure class="tutorial" data-tutorial="exportar-relatorio" aria-labelledby="t7">
+          <figcaption id="t7"><i data-icone="play"></i>Tutorial: exportar o relatório do mês <span class="selo selo--perfil">Financeiro</span></figcaption>
+          <div class="tutorial-lado">
+            <ol class="tutorial-passos">
+              <li>Na aba <strong>Relatórios</strong>, escolha o mês com as setas.</li>
+              <li>Toque em <strong>Exportar</strong>.</li>
+              <li>Escolha <strong>Planilha (CSV)</strong> ou <strong>PDF</strong>.</li>
+              <li>Escolha onde salvar ou para quem enviar. O aviso <strong>Relatório gerado.</strong> confirma.</li>
+            </ol>
+          </div>
+        </figure>
+      </article>
+    </section>
+
+    <!-- 7 ─────────────────────────────────────────────── -->
+    <section class="capitulo" id="ajuda" data-fluxos="F09" aria-labelledby="c7">
+      <header class="capitulo-cabeca">
+        <span class="capitulo-num">Capítulo 7</span>
+        <h2 id="c7">Ajuda</h2>
+        <p>Respostas rápidas para as dúvidas mais comuns e o que fazer quando algo dá errado.</p>
+      </header>
+
+      <article class="tarefa" id="perguntas">
+        <h3>Perguntas frequentes</h3>
+        <div class="faq">
+          <details><summary>Preciso de internet para usar o app?<i data-icone="avancar"></i></summary><div><p>Para abrir e finalizar viagens, não. Nas outras telas, sim. Sem internet, elas continuam mostrando o que já tinha sido carregado, com o aviso <strong>Mostrando o que foi carregado às…</strong>, e atualizam sozinhas quando a conexão volta.</p></div></details>
+          <details><summary>Por que não vejo a aba Caixa (ou Frota)?<i data-icone="avancar"></i></summary><div><p>As abas dependem do seu perfil. Se você precisa de uma área que não aparece, peça ao administrador para mudar o seu perfil. Veja <a href="#o-que-cada-perfil-ve">o que cada perfil vê</a>.</p></div></details>
+          <details><summary>Lancei um valor errado. Como corrijo?<i data-icone="avancar"></i></summary><div><p>Em <strong>Movimentações</strong>, toque no lançamento, corrija e toque em <strong>Salvar alterações</strong>. Se o lançamento não devia existir, exclua pelo botão de mais opções da linha.</p></div></details>
+          <details><summary>Desativei uma categoria sem querer.<i data-icone="avancar"></i></summary><div><p>Se o aviso ainda está na tela, toque em <strong>Desfazer</strong>. Depois disso, abra o grupo <strong>Desativadas</strong> no fim da lista, toque na categoria e em <strong>Reativar categoria</strong>.</p></div></details>
+          <details><summary>A minha viagem está “Em revisão”. Fiz algo errado?<i data-icone="avancar"></i></summary><div><p>Não necessariamente. Um número não bateu, quase sempre o hodômetro, e o gestor vai conferir. Seus dados continuam guardados no celular e você não precisa fazer nada.</p></div></details>
+          <details><summary>Abri a viagem no veículo errado.<i data-icone="avancar"></i></summary><div><p>Avise o gestor de frota. Ele confere a viagem e o hodômetro na aba Viagens.</p></div></details>
+          <details><summary>Vou trocar de celular. Perco alguma coisa?<i data-icone="avancar"></i></summary><div><p>Não, desde que o aviso mostre <strong>Tudo enviado</strong> antes. No celular novo, é só entrar com a mesma conta Google.</p></div></details>
+        </div>
+      </article>
+
+      <article class="tarefa" id="deu-erro" data-fluxo="F09">
+        <h3>Deu erro, e agora? <a class="origem" href="../mapa/#fluxo-F09">Fluxo F09 no mapa</a></h3>
+        <p>Toda mensagem do app diz o que aconteceu. Estas são as mais comuns:</p>
+        <ul class="erros">
+          <li><q>Sem internet. A tela carrega sozinha quando a conexão voltar.</q><p>Aguarde o sinal ou conecte-se a uma rede Wi-Fi. Não precisa fazer mais nada.</p></li>
+          <li><q>Não foi possível carregar</q><p>Toque em <strong>Tentar novamente</strong>. Se continuar, feche e abra o app.</p></li>
+          <li><q>Não foi possível registrar a movimentação. Tente novamente.</q><p>O mesmo vale para “salvar a categoria”, “registrar a manutenção” e outras. O que você digitou continua na tela: confira a conexão e toque de novo no botão.</p></li>
+          <li><q>Nenhum veículo disponível</q><p>Todos os caminhões estão em viagem ou na oficina, ou o celular ainda não recebeu a lista. Conecte-se à internet para atualizar.</p></li>
+          <li><q>1 registro não foi enviado</q><p>O app tenta de novo sozinho em instantes. Toque em <strong>Tentar enviar agora</strong> se tiver pressa.</p></li>
+          <li><q>Acesso negado. Seu perfil não tem permissão para esta ação.</q><p>O seu perfil não permite essa ação. Se você precisa dela no seu trabalho, fale com o administrador.</p></li>
+          <li>Campo com borda vermelha e uma mensagem embaixo<p>Algum dado está faltando ou fora do formato, por exemplo uma data inválida ou um hodômetro menor que o inicial. Corrija o campo indicado e salve de novo.</p></li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="sem-resultado" id="sem-resultado" hidden role="status">Nada encontrado. Tente outra palavra, como “viagem”, “saldo” ou “categoria”.</p>
+
+    <footer class="rodape">
+      <p>Feito a partir dos 14 fluxos do <a href="../mapa/">mapa do app</a>, versão de <span id="baseline">29/11/2026</span>. Quando o app mudar, o fluxo indicado em cada tarefa mostra o que revisar.</p>
+      <p>Ícones Phosphor (licença MIT).</p>
+    </footer>
+  </main>
+</div>
+
+<script src="icones.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

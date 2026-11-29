@@ -1,12 +1,22 @@
-name: Pages (mapa de arquitetura)
+name: Pages (manual do usuário e mapa de arquitetura)
 
-# Publica só docs/mapa/index.html no GitHub Pages (EIX-95). O resto de docs/ (ADRs) e o
-# eixo-mapa.json dos agentes nunca entram no site: o artefato é montado com um arquivo só.
+# Publica o manual do usuário (EIX-98) e o mapa de arquitetura (EIX-95) no GitHub Pages. O resto de
+# docs/ (ADRs) e o eixo-mapa.json dos agentes nunca entram no site: o artefato é montado arquivo por
+# arquivo.
+#
+# Estrutura do site:
+#   /               manual do usuário (docs/manual): é o que quem abre o site precisa ver primeiro
+#   /arquitetura/   mapa de arquitetura (docs/mapa/index.html)
+#
+# No repositório, manual e mapa são pastas irmãs (docs/manual e docs/mapa) e se linkam por
+# ../mapa/ e ../manual/, o que funciona abrindo os arquivos direto do disco. No site o manual sobe
+# para a raiz, então a montagem troca só esses dois prefixos de link.
 on:
   push:
     branches: [main]
     paths:
       - 'docs/mapa/index.html'
+      - 'docs/manual/**'
       - '.github/workflows/pages-mapa.yml'
   workflow_dispatch:
 
@@ -29,10 +39,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Monta o site com o mapa
+      - name: Monta o site com o manual na raiz e o mapa em /arquitetura/
         run: |
-          mkdir -p _site
-          cp docs/mapa/index.html _site/index.html
+          mkdir -p _site/arquitetura
+          cp docs/manual/index.html docs/manual/manual.css docs/manual/manual.js docs/manual/icones.js _site/
+          cp docs/mapa/index.html _site/arquitetura/index.html
+          sed -i 's#\.\./mapa/#arquitetura/#g' _site/index.html
+          sed -i 's#\.\./manual/#../#g' _site/arquitetura/index.html
+          # Falha a publicação se sobrou algum link para a estrutura do repositório.
+          if grep -n '\.\./mapa/\|\.\./manual/' _site/index.html _site/arquitetura/index.html; then
+            echo "Link para ../mapa/ ou ../manual/ sobrou no site: ajuste o sed acima." >&2
+            exit 1
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
