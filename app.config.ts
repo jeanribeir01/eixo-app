@@ -1,6 +1,8 @@
 import type { ExpoConfig } from 'expo/config';
 import { withGradleProperties, type ConfigPlugin } from 'expo/config-plugins';
 
+import { version } from './package.json';
+
 // Build Android no Windows. Desde o SDK 58, o plugin da Expo sobe o CMAKE_OBJECT_PATH_MAX para 1024,
 // contando com um CMake mais novo, cujo ninja aceita caminhos longos. O CMake padrão do Android Studio
 // (3.22.1) não aceita: o build quebra com "Filename longer than 260 characters" já em C:\dev\eixo-app,
@@ -18,7 +20,10 @@ const withCaminhoCurtoNoCMake: ConfigPlugin = (configuracao) =>
 const config: ExpoConfig = {
   name: 'Eixo Certo',
   slug: 'eixo-app',
-  version: '1.0.0',
+  // A versão mora no package.json (EIX-97, ADR 0008): o workflow de release roda `npm version` com o
+  // número da tag antes do build, e o EAS leva esse package.json para a nuvem. O versionCode do Android
+  // não fica aqui: o EAS guarda e sobe sozinho a cada build (`appVersionSource: "remote"` no eas.json).
+  version,
   orientation: 'portrait',
   icon: './assets/icon.png',
   scheme: 'eixocerto',
