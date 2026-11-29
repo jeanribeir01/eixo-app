@@ -9,6 +9,15 @@ O APK do Android mais recente fica sempre em
 [**Releases → Latest**](https://github.com/jeanribeir01/eixo-app/releases/latest), no arquivo
 `eixo-certo-vX.Y.Z.apk` ([como instalar](#apk-de-release)).
 
+[![Manual do usuário](https://img.shields.io/badge/Manual%20do%20usu%C3%A1rio-abrir-1677c2)](https://jeanribeir01.github.io/eixo-app/)
+[![Mapa de arquitetura](https://img.shields.io/badge/Mapa%20de%20arquitetura-abrir-6b6560)](https://jeanribeir01.github.io/eixo-app/arquitetura/)
+
+- **[Manual do usuário](https://jeanribeir01.github.io/eixo-app/):** como usar o app no dia a dia,
+  por perfil (motorista, financeiro, gestor de frota e administrador), com tutoriais animados.
+- **[Mapa de arquitetura](https://jeanribeir01.github.io/eixo-app/arquitetura/):** telas, dados,
+  regras do banco e os 14 fluxos do app, para quem desenvolve. Cada capítulo do manual aponta para o
+  fluxo do mapa de onde veio.
+
 > Contexto completo, regras e arquitetura: [`.claude/CLAUDE.md`](.claude/CLAUDE.md) e [`AGENTS.md`](AGENTS.md).
 > Guia visual: [`DESIGN_CYAN.md`](DESIGN_CYAN.md).
 > Specs por US: [`.specs/features/`](.specs/features/). Decisões: [`docs/adr/`](docs/adr/) e [`.specs/STATE.md`](.specs/STATE.md).
@@ -50,7 +59,9 @@ estão em construção.
 
 ## 0. Arquitetura
 
-**Apresentação:** _link a definir (EIX-54)_ · **Vídeo demonstrativo:** _link a definir (EIX-55)_
+**Apresentação:** _link a definir (EIX-54)_ · **Vídeo demonstrativo:** _link a definir (EIX-55)_ ·
+**Mapa interativo:** [jeanribeir01.github.io/eixo-app/arquitetura](https://jeanribeir01.github.io/eixo-app/arquitetura/)
+(fonte em [`docs/mapa/`](docs/mapa/index.html))
 
 O app fala **direto** com o Postgres do Supabase, sem API própria no meio. Por isso a segurança
 mora no banco:
