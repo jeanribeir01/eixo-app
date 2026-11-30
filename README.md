@@ -1,16 +1,27 @@
-# Eixo Certo
+<p align="center">
+  <img src="assets/brand/eixo-certo-mark.svg" width="72" alt="">
+</p>
 
-App mobile de **gestão financeira e controle de frota** para empresas de logística — Projeto da
-Disciplina x PIEX. Esta é a reimplementação em **React Native + Expo + Supabase**.
+<h1 align="center">Eixo Certo</h1>
 
-[![Baixar APK](https://img.shields.io/github/v/release/jeanribeir01/eixo-app?label=Baixar%20APK&logo=android)](https://github.com/jeanribeir01/eixo-app/releases/latest)
+<p align="center">
+  App mobile de <b>gestão financeira e controle de frota</b> para pequenas e médias transportadoras.<br>
+  Projeto da disciplina PIEX, reimplementado em <b>React Native + Expo + Supabase</b>.
+</p>
+
+<p align="center">
+  <a href="https://github.com/jeanribeir01/eixo-app/releases/latest"><img src="https://img.shields.io/github/v/release/jeanribeir01/eixo-app?label=Baixar%20APK&logo=android" alt="Baixar APK"></a>
+  <a href="https://jeanribeir01.github.io/eixo-app/"><img src="https://img.shields.io/badge/Manual%20do%20usu%C3%A1rio-abrir-1677c2" alt="Manual do usuário"></a>
+  <a href="https://jeanribeir01.github.io/eixo-app/arquitetura/"><img src="https://img.shields.io/badge/Mapa%20de%20arquitetura-abrir-6b6560" alt="Mapa de arquitetura"></a>
+</p>
+
+<p align="center">
+  <img src="docs/prints/banner.png" width="100%" alt="Cinco telas do Eixo Certo lado a lado: Login, Saldo e projeção, Início, Frota e Relatórios">
+</p>
 
 O APK do Android mais recente fica sempre em
 [**Releases → Latest**](https://github.com/jeanribeir01/eixo-app/releases/latest), no arquivo
 `eixo-certo-vX.Y.Z.apk` ([como instalar](#apk-de-release)).
-
-[![Manual do usuário](https://img.shields.io/badge/Manual%20do%20usu%C3%A1rio-abrir-1677c2)](https://jeanribeir01.github.io/eixo-app/)
-[![Mapa de arquitetura](https://img.shields.io/badge/Mapa%20de%20arquitetura-abrir-6b6560)](https://jeanribeir01.github.io/eixo-app/arquitetura/)
 
 - **[Manual do usuário](https://jeanribeir01.github.io/eixo-app/):** como usar o app no dia a dia,
   por perfil (motorista, financeiro, gestor de frota e administrador), com tutoriais animados.
@@ -18,36 +29,88 @@ O APK do Android mais recente fica sempre em
   regras do banco e os 14 fluxos do app, para quem desenvolve. Cada capítulo do manual aponta para o
   fluxo do mapa de onde veio.
 
+O sistema que ele substitui vive em planilhas: o dono da transportadora lança o que entra e o que
+sai no caixa, controla dívidas e parcelas, cadastra veículos e rotas, acompanha manutenções e fecha
+cada viagem com frete, diesel e pedágio. O motorista faz a mesma coisa de dentro do caminhão,
+**sem internet**, e o app sincroniza quando o sinal volta.
+
+Cada perfil vê só o que lhe cabe — e quem garante isso é o banco, por RLS, não a tela:
+
+| Perfil | O que faz no app |
+|---|---|
+| **Admin** | tudo; aprova contas novas, troca o perfil de quem já está ativo e chega às viagens pelo hub Frota |
+| **Financeiro** | caixa, movimentações com comprovante, dívidas, categorias, formas de pagamento e relatórios |
+| **Gestor de Frota** | veículos, manutenções, rotas, viagens, a fila de revisões da sincronização e o ranking de rotas nos relatórios |
+| **Motorista** | abre e fecha a própria viagem e lança os gastos dela, com ou sem internet |
+
+### Telas
+
+Uma linha por parte do app, todas com os [dados de demonstração](#32-dados-de-demonstração).
+
+**Entrada e visão do dia**
+
+| Login | Início | Conta |
+|:-:|:-:|:-:|
+| <img src="docs/prints/01-login.jpeg" width="230" alt="Tela de login com a foto de um caminhão na estrada"> | <img src="docs/prints/02-inicio.jpeg" width="230" alt="Início do Admin com o saldo atual e a lista do que pede atenção"> | <img src="docs/prints/09-conta.jpeg" width="230" alt="Conta do Administrador com Usuários, Categorias e Formas de pagamento"> |
+| <sub>Entrar com a conta Google</sub> | <sub>O saldo e o que pede atenção hoje</sub> | <sub>Perfil e administração do sistema</sub> |
+
+**Caixa**
+
+| Saldo e projeção | Movimentações | Relatórios |
+|:-:|:-:|:-:|
+| <img src="docs/prints/03-caixa.jpeg" width="230" alt="Saldo atual e gráfico da projeção de caixa para 12 meses"> | <img src="docs/prints/04-movimentacoes.jpeg" width="230" alt="Movimentações de novembro com filtros e resumo do mês"> | <img src="docs/prints/07-relatorios.jpeg" width="230" alt="Gráfico de rosca das despesas por categoria"> |
+| <sub>O saldo e os próximos 12 meses</sub> | <sub>Filtros e resumo do período</sub> | <sub>Despesas por categoria</sub> |
+
+**Frota e logística**
+
+| Frota | Viagens | Ranking |
+|:-:|:-:|:-:|
+| <img src="docs/prints/05-frota.jpeg" width="230" alt="Frota com cinco veículos por situação e uma linha por veículo"> | <img src="docs/prints/06-viagens.jpeg" width="230" alt="Viagens na estrada e concluídas, com o aviso de revisões pendentes"> | <img src="docs/prints/08-ranking.jpeg" width="230" alt="Ranking das três rotas mais lucrativas"> |
+| <sub>Na estrada, na oficina ou parado</sub> | <sub>Concluídas e a fila de revisões</sub> | <sub>As rotas que mais dão lucro</sub> |
+
 > Contexto completo, regras e arquitetura: [`.claude/CLAUDE.md`](.claude/CLAUDE.md) e [`AGENTS.md`](AGENTS.md).
 > Guia visual: [`DESIGN_CYAN.md`](DESIGN_CYAN.md).
 > Specs por US: [`.specs/features/`](.specs/features/). Decisões: [`docs/adr/`](docs/adr/) e [`.specs/STATE.md`](.specs/STATE.md).
+>
+> **Expo Go:** o app abre no Expo Go, mas **sem o login com Google** — o Google Sign-In precisa de
+> código nativo, que o Expo Go não tem. É o caminho para testar num iPhone sem conta de
+> desenvolvedor da Apple ([No iPhone, pelo Expo Go](#no-iphone-pelo-expo-go)).
 
-**Estado atual (out/2026):** login com Google e perfis de acesso (US15–US18), módulo Financeiro
-completo — categorias, formas de pagamento, movimentações com comprovante, dívidas com rollback e
-saldo com projeção de caixa (US01–US05) — e cadastro de frota (US06). Viagens, rotas e dashboards
-estão em construção.
+**Estado atual (nov/2026):** entregue de ponta a ponta. Login com Google e RBAC de 4 perfis
+(US15–US18); Financeiro completo — categorias, formas de pagamento, movimentações com comprovante,
+dívidas com parcelas gravadas em transação, saldo com projeção de caixa (US01–US05); Frota —
+veículos, manutenções e rotas (US06–US07); viagens com lançamento de despesas e sincronização
+offline-first (US08–US09); custo por KM (US10); KPIs (US11), gráficos de fluxo de caixa e de
+despesas (US12) e ranking de eficiência por rota (US13) nos relatórios; exportação em CSV e PDF (US14)
+e a tela inicial própria de cada perfil.
 
 | Camada | Tecnologia |
 |---|---|
-| App | Expo SDK 58, React Native, TypeScript strict, expo-router |
-| Backend | Supabase: Postgres com RLS, RPCs em plpgsql, Auth com provider Google, Storage |
+| App | Expo SDK 58, React Native 0.88, TypeScript `strict`, expo-router com typed routes |
+| Offline | SQLite via `expo-sqlite` + `drizzle-orm`: outbox e cache das viagens, sincronização em background |
+| Backend | Supabase: Postgres com RLS, RPCs em plpgsql, Auth com provider Google, Storage privado |
 | Login | `@react-native-google-signin/google-signin` → `supabase.auth.signInWithIdToken` |
 | Sessão | `expo-secure-store` (nunca AsyncStorage) |
 | Estado e validação | Zustand, Zod |
-| Testes | Jest (`jest-expo`) + React Native Testing Library; migrations testadas com PGlite |
+| UI | Design system próprio em `src/ui/` (tokens e primitivos), Reanimated + Gesture Handler, ícones Phosphor |
+| Gráficos e exportação | `react-native-svg` (gráficos próprios), `expo-print` + `expo-sharing` (PDF) e CSV |
+| Testes | Jest (`jest-expo`) + React Native Testing Library; migrations e RLS testadas com PGlite |
 
 ---
 
 ## Sumário
 
-0. [Arquitetura](#0-arquitetura)
+0. [Arquitetura e documentação](#0-arquitetura-e-documentação)
 1. [Pré-requisitos](#1-pré-requisitos)
 2. [Configurar o emulador Android](#2-configurar-o-emulador-android)
 3. [Configurar o Supabase](#3-configurar-o-supabase)
+   - [Banco de dados: migrations e tipos](#31-banco-de-dados-migrations-e-tipos)
+   - [Dados de demonstração](#32-dados-de-demonstração)
 4. [Configurar o Google Cloud](#4-configurar-o-google-cloud)
 5. [Variáveis de ambiente](#5-variáveis-de-ambiente)
 6. [Rodar o app](#6-rodar-o-app)
    - [Rodar no celular](#rodar-no-celular)
+   - [No iPhone, pelo Expo Go](#no-iphone-pelo-expo-go)
    - [APK de release](#apk-de-release)
    - [Como sai uma versão nova](#como-sai-uma-versão-nova)
 7. [Perfis de teste: Admin e Motorista](#7-perfis-de-teste-admin-e-motorista)
@@ -57,10 +120,11 @@ estão em construção.
 
 ---
 
-## 0. Arquitetura
+## 0. Arquitetura e documentação
 
-**Apresentação:** _link a definir (EIX-54)_ · **Vídeo demonstrativo:** _link a definir (EIX-55)_ ·
-**Mapa interativo:** [jeanribeir01.github.io/eixo-app/arquitetura](https://jeanribeir01.github.io/eixo-app/arquitetura/)
+**Vídeo tutorial:** [tutorial-eixo-certo.mp4](https://github.com/jeanribeir01/eixo-app/releases/download/v1.0.1/tutorial-eixo-certo.mp4)
+— Motorista e Gestor de Frota, percorrendo as rotinas dos dois perfis. **Mapa interativo:**
+[jeanribeir01.github.io/eixo-app/arquitetura](https://jeanribeir01.github.io/eixo-app/arquitetura/)
 (fonte em [`docs/mapa/`](docs/mapa/index.html))
 
 O app fala **direto** com o Postgres do Supabase, sem API própria no meio. Por isso a segurança
@@ -77,8 +141,17 @@ mora no banco:
 
 No app, as rotas ficam em `app/` (expo-router) e só renderizam telas de `src/features/<módulo>/`,
 montadas com os primitivos de `src/ui/` (tokens do `DESIGN_CYAN.md`). O perfil do usuário define
-quais abas existem: Admin e Financeiro abrem no **Financeiro**, Gestor de Frota na **Frota** e
-Motorista em **Viagens**.
+quais abas existem — Admin, Financeiro e Gestor de Frota abrem no **Início**, o Motorista em
+**Viagens** — e o Admin chega às viagens pelo hub **Frota**, sem aba própria:
+
+| Aba | Admin | Financeiro | Gestor de Frota | Motorista |
+|---|:-:|:-:|:-:|:-:|
+| Início | ✅ | ✅ | ✅ | — |
+| Caixa | ✅ | ✅ | — | — |
+| Frota | ✅ | — | ✅ | — |
+| Viagens | — | — | ✅ | ✅ |
+| Relatórios | ✅ | ✅ | ✅ | — |
+| Conta | ✅ | ✅ | ✅ | ✅ |
 
 ---
 
@@ -230,6 +303,29 @@ Toda tabela nova precisa de RLS e policy na mesma migration ou PR.
 Postgres em memória (PGlite) e testa constraints e RLS por perfil. Não toca na nuvem. Detalhes
 no `docs/adr/0002-schema-base-rls-e-testes-pglite.md`.
 
+### 3.2 Dados de demonstração
+
+Para ver as telas com volume real — e para os prints e a apresentação — o repositório traz uma
+simulação de 3 meses de uso em `supabase/seed/simulacao-3-meses.sql`.
+
+Cole o arquivo **inteiro** no **SQL Editor** do Supabase e rode. Ele apaga veículos, rotas, viagens,
+manutenções, revisões, movimentações e dívidas e regrava tudo com datas relativas a hoje: 6 veículos
+(um em viagem, um em manutenção, um inativo), 9 rotas (uma desativada e uma com frete abaixo do
+custo, para o ranking ter o que mostrar), viagens de 3 meses com frete, diesel e pedágio vinculados,
+manutenções concluídas com a despesa ligada e 7 motoristas fictícios para a tela de Perfis.
+
+Usuários reais, perfis, categorias e formas de pagamento **não** são apagados. Os comprovantes no
+Storage (bucket `comprovantes`) também ficam: SQL não apaga arquivo, então os que eram de
+movimentações apagadas ficam órfãos. Apague pelo painel em Storage → comprovantes, se quiser.
+
+Celular de motorista com viagem na fila offline: depois do script, a viagem que subir aponta para um
+veículo que não existe mais e cai em erro de sincronização. Antes de rodar, peça para quem tem viagem
+pendente sincronizar, e depois limpe os dados do app nesses aparelhos (ou saia da conta).
+
+> ⚠️ O projeto de nuvem é um só para o time ([AD-003](.specs/STATE.md)): avise o grupo antes de
+> rodar. Rodar de novo zera e regrava, o que é útil para trazer as datas para perto do dia da
+> apresentação.
+
 ---
 
 ## 4. Configurar o Google Cloud
@@ -297,6 +393,7 @@ Preencha o `.env`:
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Project Settings → API → anon public |
 | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | Google Cloud → Credentials → client **Web** → Client ID |
 | `EXPO_PUBLIC_LOGIN_EMAIL_HABILITADO` | Opcional. `true` mostra o login por e-mail e senha, para as contas de teste da [seção 7](#7-perfis-de-teste-admin-e-motorista). Vazio em produção |
+| `EXPO_PUBLIC_NOME_EMPRESA` | Opcional. Nome da empresa no cabeçalho do relatório em PDF (US14). Vazio usa "Eixo Certo" |
 
 Todas são públicas por design (o prefixo `EXPO_PUBLIC_` entra no app). A chave **service_role**
 nunca entra aqui. O `.env` está no `.gitignore`. Se faltar alguma variável, o app fecha na abertura com uma mensagem
@@ -424,9 +521,14 @@ npx eas-cli@latest build --profile preview --platform android
 **Instalar no celular:**
 
 1. No celular, abra [Releases → Latest](https://github.com/jeanribeir01/eixo-app/releases/latest)
-   e baixe o `eixo-certo-vX.Y.Z.apk` (ou abra o link de um build manual).
-2. Permita a instalação de apps de fontes desconhecidas quando o Android pedir e instale.
-3. Abra o **Eixo Certo** e entre com o Google ou com uma conta de teste.
+   e baixe o `eixo-certo-vX.Y.Z.apk` (ou abra o link de um build manual). O download não pede conta
+   no GitHub.
+2. Ao abrir o arquivo, o Android avisa que é de fonte desconhecida. Toque em **Configurações** (ou
+   **Permitir desta fonte**), ligue a permissão para o app que está abrindo o arquivo — Chrome,
+   Arquivos ou Drive — e volte. Se aparecer **"Instalar mesmo assim"** ou um aviso do Play Protect,
+   confirme: o APK é assinado, mas não veio da Play Store.
+3. Abra o **Eixo Certo** e entre com o Google ou com uma conta de teste. Conta nova nasce como
+   Motorista **aguardando liberação** ([seção 7](#7-perfis-de-teste-admin-e-motorista)).
 
 O APK de release tem o mesmo package (`com.eixocerto.app`) e o mesmo certificado do app de
 desenvolvimento, então **um substitui o outro** no celular. Para voltar a desenvolver pelo Metro,
@@ -473,9 +575,10 @@ GitHub → Settings → Secrets and variables → Actions → **New repository s
 2. Toque **Continuar com Google** e escolha a conta.
 3. Na primeira vez, a conta nasce como Motorista **aguardando liberação** e o app mostra a tela
    **Aguardando liberação**. Para liberar, siga a [seção 7](#7-perfis-de-teste-admin-e-motorista).
-4. Liberada, a conta abre na aba do seu perfil (Admin: **Financeiro**).
+4. Liberada, a conta abre na aba inicial do perfil: **Início** para Admin, Financeiro e Gestor de
+   Frota; **Viagens** para Motorista.
 5. Feche o app (arraste para fora da lista de recentes) e abra de novo: a sessão continua.
-6. Em **Configurações**, o cartão mostra nome, e-mail e perfil; **Sair** volta para o Login.
+6. Na aba **Conta**, o cartão mostra nome, e-mail e perfil; **Sair da conta** volta para o Login.
 
 ---
 
@@ -501,11 +604,12 @@ set perfil_id = (select id from public.perfil where nome = 'Admin'),
 where email = 'admin@exemplo.com';
 ```
 
-**3. Liberar o Motorista pelo app:** entre como Admin → **Configurações → Usuários** → toque na
+**3. Liberar o Motorista pelo app:** entre como Admin → **Conta → Usuários** → toque na
 conta → **Aprovar**. A conta já nasce como Motorista; para testar outro perfil, escolha o perfil e
 toque **Salvar perfil**.
 
-**4. Conferir o RBAC:** o Admin vê todas as abas e abre no Financeiro; o Motorista abre em
+**4. Conferir o RBAC:** o Admin abre no **Início** e vê Caixa, Frota e Relatórios — as viagens ficam
+no hub **Frota**, porque com a aba Viagens ele passaria de cinco abas. O Motorista abre em
 **Viagens** e não vê nenhuma área financeira. O banco aplica a mesma regra pelo RLS, então nem uma
 chamada direta à API devolve dado financeiro ao Motorista.
 
@@ -600,6 +704,25 @@ Closes EIX-21
 - `Refs: EIX-NN` → só vincula o commit à issue.
 - `Closes EIX-NN` → move a issue para **Done** quando o PR entra na `main`.
 - Um commit por task, com os testes da task no mesmo commit.
+
+### Segredos
+
+O repositório é público e o app só carrega chaves públicas por design: a `anon`, que o RLS protege.
+Antes de abrir um PR que mexa em configuração, confira que nenhum segredo entrou:
+
+```bash
+# valor de chave no que está versionado hoje
+git grep -n -I -E "eyJhbGciOiJ[A-Za-z0-9_-]{20,}|sb_secre[t]_[A-Za-z0-9_-]{10,}|AIza[0-9A-Za-z_-]{35}|SERVICE_ROLE_KE[Y]" -- . ':!package-lock.json'
+
+# e em qualquer commit do histórico
+git log --all --oneline -E -G "eyJhbGciOiJ[A-Za-z0-9_-]{20,}|sb_secre[t]_[A-Za-z0-9_-]{10,}|AIza[0-9A-Za-z_-]{35}"
+```
+
+Os padrões pegam JWT de qualquer algoritmo (a `service_role` antiga), a chave secreta nova do
+Supabase (`sb_secret_…`) e chave de API do Google. Os colchetes em `secre[t]` e `KE[Y]` não mudam o
+que o padrão procura; eles só impedem que o próprio README case com ele. Os dois comandos não devem
+devolver nada. O `.env` está no `.gitignore` e o único arquivo de ambiente
+versionado é o `.env.example`, com valores vazios ou de exemplo.
 
 ### Pull Request
 
