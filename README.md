@@ -29,7 +29,7 @@ Cada perfil vê só o que lhe cabe — e quem garante isso é o banco, por RLS, 
 |---|---|
 | **Admin** | tudo; aprova contas novas, troca o perfil de quem já está ativo e chega às viagens pelo hub Frota |
 | **Financeiro** | caixa, movimentações com comprovante, dívidas, categorias, formas de pagamento e relatórios |
-| **Gestor de Frota** | veículos, manutenções, rotas, viagens e a fila de revisões da sincronização |
+| **Gestor de Frota** | veículos, manutenções, rotas, viagens, a fila de revisões da sincronização e o ranking de rotas nos relatórios |
 | **Motorista** | abre e fecha a própria viagem e lança os gastos dela, com ou sem internet |
 
 ### Prints
@@ -57,8 +57,9 @@ Cada perfil vê só o que lhe cabe — e quem garante isso é o banco, por RLS, 
 (US15–US18); Financeiro completo — categorias, formas de pagamento, movimentações com comprovante,
 dívidas com parcelas gravadas em transação, saldo com projeção de caixa (US01–US05); Frota —
 veículos, manutenções e rotas (US06–US07); viagens com lançamento de despesas e sincronização
-offline-first (US08–US09); custo por KM e ranking por rota (US10); KPIs e gráficos nos relatórios
-(US13); exportação em CSV e PDF (US14) e a tela inicial própria de cada perfil.
+offline-first (US08–US09); custo por KM (US10); KPIs (US11), gráficos de fluxo de caixa e de
+despesas (US12) e ranking de eficiência por rota (US13) nos relatórios; exportação em CSV e PDF (US14)
+e a tela inicial própria de cada perfil.
 
 | Camada | Tecnologia |
 |---|---|
@@ -290,7 +291,13 @@ manutenções, revisões, movimentações e dívidas e regrava tudo com datas re
 custo, para o ranking ter o que mostrar), viagens de 3 meses com frete, diesel e pedágio vinculados,
 manutenções concluídas com a despesa ligada e 7 motoristas fictícios para a tela de Perfis.
 
-Usuários reais, perfis, categorias e formas de pagamento **não** são apagados.
+Usuários reais, perfis, categorias e formas de pagamento **não** são apagados. Os comprovantes no
+Storage (bucket `comprovantes`) também ficam: SQL não apaga arquivo, então os que eram de
+movimentações apagadas ficam órfãos. Apague pelo painel em Storage → comprovantes, se quiser.
+
+Celular de motorista com viagem na fila offline: depois do script, a viagem que subir aponta para um
+veículo que não existe mais e cai em erro de sincronização. Antes de rodar, peça para quem tem viagem
+pendente sincronizar, e depois limpe os dados do app nesses aparelhos (ou saia da conta).
 
 > ⚠️ O projeto de nuvem é um só para o time ([AD-003](.specs/STATE.md)): avise o grupo antes de
 > rodar. Rodar de novo zera e regrava, o que é útil para trazer as datas para perto do dia da
@@ -548,7 +555,7 @@ GitHub → Settings → Secrets and variables → Actions → **New repository s
 4. Liberada, a conta abre na aba inicial do perfil: **Início** para Admin, Financeiro e Gestor de
    Frota; **Viagens** para Motorista.
 5. Feche o app (arraste para fora da lista de recentes) e abra de novo: a sessão continua.
-6. Em **Configurações**, o cartão mostra nome, e-mail e perfil; **Sair** volta para o Login.
+6. Na aba **Conta**, o cartão mostra nome, e-mail e perfil; **Sair da conta** volta para o Login.
 
 ---
 
@@ -574,7 +581,7 @@ set perfil_id = (select id from public.perfil where nome = 'Admin'),
 where email = 'admin@exemplo.com';
 ```
 
-**3. Liberar o Motorista pelo app:** entre como Admin → **Configurações → Usuários** → toque na
+**3. Liberar o Motorista pelo app:** entre como Admin → **Conta → Usuários** → toque na
 conta → **Aprovar**. A conta já nasce como Motorista; para testar outro perfil, escolha o perfil e
 toque **Salvar perfil**.
 
@@ -682,13 +689,16 @@ Antes de abrir um PR que mexa em configuração, confira que nenhum segredo entr
 
 ```bash
 # valor de chave no que está versionado hoje
-git grep -n -I -E "eyJhbGciOiJ[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{35}|SERVICE_ROLE_KEY" -- . ':!package-lock.json'
+git grep -n -I -E "eyJhbGciOiJ[A-Za-z0-9_-]{20,}|sb_secre[t]_[A-Za-z0-9_-]{10,}|AIza[0-9A-Za-z_-]{35}|SERVICE_ROLE_KE[Y]" -- . ':!package-lock.json'
 
 # e em qualquer commit do histórico
-git log --all -S"eyJhbGciOiJIUzI1NiIsInR5cCI6" --oneline
+git log --all --oneline -E -G "eyJhbGciOiJ[A-Za-z0-9_-]{20,}|sb_secre[t]_[A-Za-z0-9_-]{10,}|AIza[0-9A-Za-z_-]{35}"
 ```
 
-Os dois comandos não devem devolver nada. O `.env` está no `.gitignore` e o único arquivo de ambiente
+Os padrões pegam JWT de qualquer algoritmo (a `service_role` antiga), a chave secreta nova do
+Supabase (`sb_secret_…`) e chave de API do Google. Os colchetes em `secre[t]` e `KE[Y]` não mudam o
+que o padrão procura; eles só impedem que o próprio README case com ele. Os dois comandos não devem
+devolver nada. O `.env` está no `.gitignore` e o único arquivo de ambiente
 versionado é o `.env.example`, com valores vazios ou de exemplo.
 
 ### Pull Request
