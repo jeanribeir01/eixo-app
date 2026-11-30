@@ -1,16 +1,27 @@
-# Eixo Certo
+<p align="center">
+  <img src="assets/brand/eixo-certo-mark.svg" width="72" alt="">
+</p>
 
-App mobile de **gestão financeira e controle de frota** para pequenas e médias transportadoras.
-Projeto da disciplina PIEX, reimplementado em **React Native + Expo + Supabase**.
+<h1 align="center">Eixo Certo</h1>
 
-[![Baixar APK](https://img.shields.io/github/v/release/jeanribeir01/eixo-app?label=Baixar%20APK&logo=android)](https://github.com/jeanribeir01/eixo-app/releases/latest)
+<p align="center">
+  App mobile de <b>gestão financeira e controle de frota</b> para pequenas e médias transportadoras.<br>
+  Projeto da disciplina PIEX, reimplementado em <b>React Native + Expo + Supabase</b>.
+</p>
+
+<p align="center">
+  <a href="https://github.com/jeanribeir01/eixo-app/releases/latest"><img src="https://img.shields.io/github/v/release/jeanribeir01/eixo-app?label=Baixar%20APK&logo=android" alt="Baixar APK"></a>
+  <a href="https://jeanribeir01.github.io/eixo-app/"><img src="https://img.shields.io/badge/Manual%20do%20usu%C3%A1rio-abrir-1677c2" alt="Manual do usuário"></a>
+  <a href="https://jeanribeir01.github.io/eixo-app/arquitetura/"><img src="https://img.shields.io/badge/Mapa%20de%20arquitetura-abrir-6b6560" alt="Mapa de arquitetura"></a>
+</p>
+
+<p align="center">
+  <img src="docs/prints/banner.png" width="100%" alt="Cinco telas do Eixo Certo lado a lado: Login, Saldo e projeção, Início, Frota e Relatórios">
+</p>
 
 O APK do Android mais recente fica sempre em
 [**Releases → Latest**](https://github.com/jeanribeir01/eixo-app/releases/latest), no arquivo
 `eixo-certo-vX.Y.Z.apk` ([como instalar](#apk-de-release)).
-
-[![Manual do usuário](https://img.shields.io/badge/Manual%20do%20usu%C3%A1rio-abrir-1677c2)](https://jeanribeir01.github.io/eixo-app/)
-[![Mapa de arquitetura](https://img.shields.io/badge/Mapa%20de%20arquitetura-abrir-6b6560)](https://jeanribeir01.github.io/eixo-app/arquitetura/)
 
 - **[Manual do usuário](https://jeanribeir01.github.io/eixo-app/):** como usar o app no dia a dia,
   por perfil (motorista, financeiro, gestor de frota e administrador), com tutoriais animados.
@@ -32,18 +43,30 @@ Cada perfil vê só o que lhe cabe — e quem garante isso é o banco, por RLS, 
 | **Gestor de Frota** | veículos, manutenções, rotas, viagens, a fila de revisões da sincronização e o ranking de rotas nos relatórios |
 | **Motorista** | abre e fecha a própria viagem e lança os gastos dela, com ou sem internet |
 
-### Prints
+### Telas
 
-| | | |
+Uma linha por parte do app, todas com os [dados de demonstração](#32-dados-de-demonstração).
+
+**Entrada e visão do dia**
+
+| Login | Início | Conta |
 |:-:|:-:|:-:|
-| <img src="docs/prints/01-login.jpeg" width="220" alt="Login com Google"> | <img src="docs/prints/02-inicio.jpeg" width="220" alt="Início do Admin"> | <img src="docs/prints/03-caixa.jpeg" width="220" alt="Caixa com saldo e projeção"> |
-| **Login** — Google SSO | **Início** — o que pede atenção hoje | **Caixa** — saldo e projeção |
-| <img src="docs/prints/04-movimentacoes.jpeg" width="220" alt="Movimentações com resumo"> | <img src="docs/prints/05-frota.jpeg" width="220" alt="Frota"> | <img src="docs/prints/06-viagens.jpeg" width="220" alt="Viagens e revisões"> |
-| **Movimentações** — com resumo do período | **Frota** — o módulo em um resumo | **Viagens** — com a fila de revisões |
-| <img src="docs/prints/07-relatorios.jpeg" width="220" alt="Relatórios: despesas por categoria"> | <img src="docs/prints/08-ranking.jpeg" width="220" alt="Ranking de eficiência por rota"> | <img src="docs/prints/09-conta.jpeg" width="220" alt="Conta do Administrador"> |
-| **Relatórios** — despesas por categoria | **Ranking** — eficiência por rota | **Conta** — perfil e administração |
+| <img src="docs/prints/01-login.jpeg" width="230" alt="Tela de login com a foto de um caminhão na estrada"> | <img src="docs/prints/02-inicio.jpeg" width="230" alt="Início do Admin com o saldo atual e a lista do que pede atenção"> | <img src="docs/prints/09-conta.jpeg" width="230" alt="Conta do Administrador com Usuários, Categorias e Formas de pagamento"> |
+| <sub>Entrar com a conta Google</sub> | <sub>O saldo e o que pede atenção hoje</sub> | <sub>Perfil e administração do sistema</sub> |
 
-*Telas do app com os [dados de demonstração](#32-dados-de-demonstração).*
+**Caixa**
+
+| Saldo e projeção | Movimentações | Relatórios |
+|:-:|:-:|:-:|
+| <img src="docs/prints/03-caixa.jpeg" width="230" alt="Saldo atual e gráfico da projeção de caixa para 12 meses"> | <img src="docs/prints/04-movimentacoes.jpeg" width="230" alt="Movimentações de novembro com filtros e resumo do mês"> | <img src="docs/prints/07-relatorios.jpeg" width="230" alt="Gráfico de rosca das despesas por categoria"> |
+| <sub>O saldo e os próximos 12 meses</sub> | <sub>Filtros e resumo do período</sub> | <sub>Despesas por categoria</sub> |
+
+**Frota e logística**
+
+| Frota | Viagens | Ranking |
+|:-:|:-:|:-:|
+| <img src="docs/prints/05-frota.jpeg" width="230" alt="Frota com cinco veículos por situação e uma linha por veículo"> | <img src="docs/prints/06-viagens.jpeg" width="230" alt="Viagens na estrada e concluídas, com o aviso de revisões pendentes"> | <img src="docs/prints/08-ranking.jpeg" width="230" alt="Ranking das três rotas mais lucrativas"> |
+| <sub>Na estrada, na oficina ou parado</sub> | <sub>Concluídas e a fila de revisões</sub> | <sub>As rotas que mais dão lucro</sub> |
 
 > Contexto completo, regras e arquitetura: [`.claude/CLAUDE.md`](.claude/CLAUDE.md) e [`AGENTS.md`](AGENTS.md).
 > Guia visual: [`DESIGN_CYAN.md`](DESIGN_CYAN.md).
