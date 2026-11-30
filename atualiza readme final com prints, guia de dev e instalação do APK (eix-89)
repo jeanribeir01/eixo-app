@@ -1,0 +1,14 @@
+## O que muda
+Atualiza o `README.md` final para entrega do projeto e adiciona os prints das principais telas do app em `docs/prints/`.
+
+- Adiciona visão geral do app, tabela de perfis (RBAC) e galeria com 9 prints (`01-login.jpeg` a `09-conta.jpeg`) sem exposição de e-mails reais.
+- Remove referências desatualizadas ("Estado atual (out/2026)", módulos "em construção" e placeholders `"a definir"`).
+- Atualiza tabela de stack, variáveis de ambiente (`EXPO_PUBLIC_NOME_EMPRESA`), fluxo inicial das abas por perfil e passo a passo de instalação do APK de release.
+- Adiciona o link direto para o vídeo tutorial (`tutorial-eixo-certo.mp4` na Release `v1.0.1`) e links para o manual do usuário e mapa de arquitetura.
+- Documenta comandos de verificação de segredos antes de PRs.
+
+## Checks executados localmente
+- `npm run typecheck` ✅
+- `npm run lint` ✅
+- `npm test` (suítes `app` e `supabase`) ✅
+- Varredura de segredos (`git grep`) ✅
