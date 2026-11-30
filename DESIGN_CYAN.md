@@ -141,7 +141,7 @@ Na 2.0 os cantos cresceram (10→14, 16→20, 6→10): é o que mais aproxima o 
 | Token | Valor | Onde |
 |---|---|---|
 | `shadow.subtle` | opacidade 5%, raio 2 | Botão do Google |
-| `shadow.card` | opacidade 6%, deslocamento 4, raio 12 | **Um** cartão de destaque por tela (`Card variant="feature"`) |
+| `shadow.card` | opacidade 6%, deslocamento 4, raio 12 | **Um** cartão de destaque por tela (`Card variant="feature"`) e a pílula da tab bar |
 | `shadow.float` | opacidade 14%, deslocamento 8, raio 20 | O que flutua sobre o conteúdo que rola: FAB e snackbar |
 
 - Sombra em cartão de conteúdo comum é proibida: só o destaque e o que flutua. Em React Native, sombra exige `shadow*` (iOS) **e** `elevation` (Android) — os tokens já trazem os dois.
@@ -292,7 +292,8 @@ Todo botão tem `accessibilityRole="button"` e `accessibilityLabel`. Toda ação
 
 ### Navegação
 - Bottom tab bar. Não existe top nav em mobile.
-- Tab bar: fundo `surface` com hairline `border` no topo, ícone `md` em cima e rótulo em `caption` peso 500 embaixo, inclusive no tablet.
+- Tab bar **flutuante**: pílula `surface` com borda 1px `border`, `radius.pill` e `shadow.card`, solta `spacing.base` das laterais e de baixo (no mínimo; com inset inferior, fica acima dele mais `spacing.sm`). No tablet, a pílula ocupa a coluna de 720 do conteúdo, centralizada. Ícone `md` em cima e rótulo em `caption` peso 500 embaixo, inclusive no tablet.
+- A barra fica **por cima da tela** com a faixa em volta da pílula transparente: o conteúdo rola por trás e só a pílula é opaca. Para nada ficar escondido, o `Screen` lê a altura da barra (`useAlturaDaTabBar`) e a reserva no fim da rolagem e embaixo do FAB e do Snackbar; numa `<Screen list>`, a `FlatList` soma essa altura no `contentContainerStyle`. A barra some com o teclado aberto (`src/navigation/tabBarOptions.tsx`).
 - **Aba ativa** (`TabBarIcon`): ícone **cheio** em `accentText` sobre uma pílula `accentSoft` de `indicatorSize.tabWidth` × `tabHeight`, rótulo em `textPrimary`. Inativas: ícone em contorno e rótulo em `textBody`. Três sinais juntos (forma, fundo e cor), porque só a cor sumia ao sol. Nada de azul cheio no menu: o azul cheio da tela é a ação primária dela.
 - Telas internas abrem por cima das abas, com o header nativo descrito em "Tela (`Screen`) e header nativo".
 - A árvore de rotas depende do perfil (RBAC), não só a visibilidade dos botões.

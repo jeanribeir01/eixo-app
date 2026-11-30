@@ -26,6 +26,7 @@ import {
   TituloSecao,
   colors,
   spacing,
+  useAlturaDaTabBar,
   useScreenColumn,
 } from '@/ui';
 
@@ -125,6 +126,9 @@ export function InicioMotoristaView() {
   const router = useRouter();
   const { usuario } = useProfile();
   const coluna = useScreenColumn();
+  // Esta tela é uma aba: a lista rola por trás da tab bar flutuante e termina acima dela.
+  const alturaDaTabBar = useAlturaDaTabBar();
+  const fimDaLista = useMemo(() => ({ paddingBottom: spacing.lg + alturaDaTabBar }), [alturaDaTabBar]);
   const sincronizando = useSyncStore((state) => state.sincronizando);
   const agora = useMemo(() => new Date(), []);
 
@@ -202,7 +206,7 @@ export function InicioMotoristaView() {
           data={historico}
           keyExtractor={chaveDaViagem}
           style={styles.lista}
-          contentContainerStyle={coluna}
+          contentContainerStyle={[coluna, fimDaLista]}
           refreshControl={
             <RefreshControl
               refreshing={tela.atualizando || sincronizando}

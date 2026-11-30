@@ -1,7 +1,7 @@
 import { Tabs } from 'expo-router';
 
 import { hrefDaAba, useMenu } from '@/navigation/menu';
-import { tabBarOptions } from '@/navigation/tabBarOptions';
+import { useTabBarOptions } from '@/navigation/tabBarOptions';
 import { TabBarIcon } from '@/ui';
 
 // Menu por perfil (US17). Quais abas existem vem só de `useMenu()`; aqui não há regra de perfil.
@@ -14,6 +14,8 @@ import { TabBarIcon } from '@/ui';
 export default function TabsLayout() {
   const { abas, abaInicial } = useMenu();
   const inicioDoPerfil = hrefDaAba(abaInicial);
+  // A pílula flutuante depende do inset inferior e da largura da janela (celular × tablet).
+  const tabBarOptions = useTabBarOptions();
 
   return (
     <Tabs backBehavior="history" screenOptions={tabBarOptions}>

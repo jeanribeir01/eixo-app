@@ -1,5 +1,6 @@
 import { Children, useContext, type ReactNode } from 'react';
 import { HeaderHeightContext } from 'expo-router/react-navigation';
+import { BottomTabBarHeightContext } from 'expo-router/tabs';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
@@ -28,6 +29,18 @@ type ScreenProps = {
 
 const TODAS_AS_BORDAS: Edge[] = ['top', 'right', 'bottom', 'left'];
 const SEM_O_TOPO: Edge[] = ['right', 'bottom', 'left'];
+// Tela de aba: a tab bar flutuante fica por cima do rodapé e já cuida do inset de baixo.
+const SEM_O_FUNDO: Edge[] = ['top', 'right', 'left'];
+const SEM_TOPO_NEM_FUNDO: Edge[] = ['right', 'left'];
+
+// Altura da tab bar flutuante quando a tela é uma aba; 0 fora das abas (telas internas, login).
+// A barra fica por cima do conteúdo (src/navigation/tabBarOptions.tsx), então quem está numa aba
+// reserva essa altura no fim da rolagem para a última linha não ficar atrás dela. O Screen já faz
+// isso sozinho; numa <Screen list>, quem rola é a FlatList, que soma este valor no
+// contentContainerStyle.
+export function useAlturaDaTabBar(): number {
+  return useContext(BottomTabBarHeightContext) ?? 0;
+}
 
 // Fundo ocupa a janela; o conteúdo mantém uma largura legível no tablet (RNF02).
 export function Screen({
@@ -44,6 +57,16 @@ export function Screen({
   // sem isso o campo focado fica escondido atrás do teclado. Fora de um navegador o contexto vem vazio.
   const alturaDoHeader = useContext(HeaderHeightContext) ?? 0;
   const tablet = useTablet();
+  const alturaDaTabBar = useAlturaDaTabBar();
+  const naAba = alturaDaTabBar > 0;
+  const edges = naAba ? (underHeader ? SEM_TOPO_NEM_FUNDO : SEM_O_FUNDO) : underHeader ? SEM_O_TOPO : TODAS_AS_BORDAS;
+  // Na aba, o fim do conteúdo ganha a altura da tab bar: rola por trás dela, mas a última linha (e o
+  // espaço do FAB) termina acima da pílula.
+  const fimDaRolagem = naAba && { paddingBottom: (fab ? FAB_ALTURA_RESERVADA : spacing.lg) + alturaDaTabBar };
+  // Lista na aba: sem respiro embaixo, para a FlatList ir até o fim da tela e passar por trás da barra.
+  const fimSemScroll = naAba && { paddingBottom: list ? 0 : spacing.lg + alturaDaTabBar };
+  // FAB e Snackbar sobem para cima da pílula.
+  const acimaDaTabBar = naAba && { paddingBottom: spacing.base + alturaDaTabBar };
   // Lista no tablet: a View deixa de limitar a largura e de dar o respiro lateral; quem limita é a
   // coluna (ScreenColumn e useScreenColumn). Objetos de estilo inteiros trocados, nunca chave com
   // `undefined`, pelo mesmo motivo do tabletOverlay: celular → tablet com a tela aberta.
@@ -53,7 +76,7 @@ export function Screen({
       : [styles.flex, styles.content, tablet && styles.tablet, align === 'center' && styles.center];
 
   return (
-    <SafeAreaView edges={underHeader ? SEM_O_TOPO : TODAS_AS_BORDAS} style={styles.screen}>
+    <SafeAreaView edges={edges} style={styles.screen}>
       {scroll ? (
         <KeyboardAvoidingView
           behavior="padding"
@@ -62,14 +85,20 @@ export function Screen({
         >
           <ScrollView
             style={styles.flex}
-            contentContainerStyle={[styles.content, tablet && styles.tablet, align === 'center' && styles.centerScroll, !!fab && styles.espacoDoFab]}
+            contentContainerStyle={[
+              styles.content,
+              tablet && styles.tablet,
+              align === 'center' && styles.centerScroll,
+              !!fab && styles.espacoDoFab,
+              fimDaRolagem,
+            ]}
             keyboardShouldPersistTaps="handled"
           >
             {children}
           </ScrollView>
         </KeyboardAvoidingView>
       ) : (
-        <View testID="screen-conteudo" style={conteudoSemScroll}>
+        <View testID="screen-conteudo" style={[conteudoSemScroll, fimSemScroll]}>
           {children}
         </View>
       )}
@@ -78,7 +107,7 @@ export function Screen({
         // O posicionamento é um OU outro (nunca "absoluteFill + anular left/right"): ver tabletOverlay.
         <View
           testID="screen-camada-flutuante"
-          style={[tablet ? styles.tabletOverlay : StyleSheet.absoluteFill, styles.overlay]}
+          style={[tablet ? styles.tabletOverlay : StyleSheet.absoluteFill, styles.overlay, acimaDaTabBar]}
           pointerEvents="box-none"
         >
           {overlay}

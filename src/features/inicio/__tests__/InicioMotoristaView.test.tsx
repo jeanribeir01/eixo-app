@@ -1,9 +1,13 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { BottomTabBarHeightContext } from 'expo-router/tabs';
+import { FlatList, StyleSheet } from 'react-native';
 
 import { useProfileStore } from '@/features/auth/profileStore';
 import { useSyncStore } from '@/features/viagens/syncStore';
 import { listarViagens } from '@/features/viagens/viagensRepository';
 import { horaLocal } from '@/lib/datas';
+import { porTipo } from '@/testing/componentes';
+import { spacing } from '@/ui';
 
 import { viagem } from '../__mocks__/fixtures';
 import { InicioMotoristaView } from '../InicioMotoristaView';
@@ -101,6 +105,20 @@ describe('InicioMotoristaView', () => {
 
     expect(screen.getByText('RTA4B21 · Campinas → Belo Horizonte')).toBeOnTheScreen();
     expect(screen.getByText('20/11/2026 · 532 km')).toBeOnTheScreen();
+  });
+
+  it('na aba, a lista rola por trás da tab bar flutuante e termina acima dela', async () => {
+    mockListar.mockResolvedValue({ ok: true, data: [viagem(), concluida] });
+    await render(
+      <BottomTabBarHeightContext.Provider value={88}>
+        <InicioMotoristaView />
+      </BottomTabBarHeightContext.Provider>,
+    );
+    await screen.findByText('Suas viagens');
+
+    expect(StyleSheet.flatten(porTipo(FlatList).props.contentContainerStyle)).toMatchObject({
+      paddingBottom: spacing.lg + 88,
+    });
   });
 
   it('viagem em revisão no histórico ganha o selo "Em revisão"', async () => {

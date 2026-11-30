@@ -1,10 +1,12 @@
 import { render, screen } from '@testing-library/react-native';
 import { HeaderHeightContext } from 'expo-router/react-navigation';
+import { BottomTabBarHeightContext } from 'expo-router/tabs';
+import type { ReactNode } from 'react';
 import { FlatList, KeyboardAvoidingView, ScrollView, StyleSheet, Text, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FAB_ALTURA_RESERVADA } from '../FAB';
-import { Screen, ScreenColumn, useScreenColumn } from '../Screen';
+import { Screen, ScreenColumn, useAlturaDaTabBar, useScreenColumn } from '../Screen';
 import { colors, spacing } from '../tokens';
 
 import { porTipo, talvezPorTipo } from '@/testing/componentes';
@@ -318,5 +320,126 @@ describe('Screen list (EIX-94)', () => {
     await render(<Screen><Text>Conteúdo</Text></Screen>);
 
     expect(StyleSheet.flatten(estiloConteudo())).toMatchObject({ maxWidth: 720, paddingHorizontal: spacing.base });
+  });
+});
+
+// Tab bar flutuante: fica por cima do rodapé das abas, com a faixa em volta transparente. A tela da
+// aba rola por trás dela, mas reserva a altura da barra para nada ficar escondido.
+describe('Screen numa aba (tab bar flutuante)', () => {
+  const ALTURA_DA_BARRA = 88;
+
+  function NaAba({ children }: { children: ReactNode }) {
+    return <BottomTabBarHeightContext.Provider value={ALTURA_DA_BARRA}>{children}</BottomTabBarHeightContext.Provider>;
+  }
+
+  function estiloDoConteudo() {
+    return StyleSheet.flatten(screen.getByTestId('screen-conteudo').props.style);
+  }
+
+  it('não protege o fundo: o inset de baixo já é da tab bar, e o conteúdo vai até o fim da tela', async () => {
+    await render(
+      <NaAba>
+        <Screen scroll>
+          <Text>Conteúdo</Text>
+        </Screen>
+      </NaAba>,
+    );
+
+    expect(bordasProtegidas()).toEqual(['top', 'right', 'left']);
+  });
+
+  it('scroll: o fim da rolagem reserva a altura da barra, e a última linha termina acima da pílula', async () => {
+    await render(
+      <NaAba>
+        <Screen scroll>
+          <Text>Última linha</Text>
+        </Screen>
+      </NaAba>,
+    );
+
+    expect(StyleSheet.flatten(porTipo(ScrollView).props.contentContainerStyle)).toMatchObject({
+      paddingBottom: spacing.lg + ALTURA_DA_BARRA,
+    });
+  });
+
+  it('scroll com fab: reserva o FAB e a barra', async () => {
+    await render(
+      <NaAba>
+        <Screen scroll fab={<Text>Botão flutuante</Text>}>
+          <Text>Última linha</Text>
+        </Screen>
+      </NaAba>,
+    );
+
+    expect(StyleSheet.flatten(porTipo(ScrollView).props.contentContainerStyle)).toMatchObject({
+      paddingBottom: FAB_ALTURA_RESERVADA + ALTURA_DA_BARRA,
+    });
+  });
+
+  it('FAB e Snackbar sobem para cima da pílula', async () => {
+    await render(
+      <NaAba>
+        <Screen overlay={<Text>Mensagem</Text>} fab={<Text>Botão flutuante</Text>}>
+          <Text>Conteúdo</Text>
+        </Screen>
+      </NaAba>,
+    );
+
+    expect(StyleSheet.flatten(camadaFlutuante().props.style)).toMatchObject({
+      paddingBottom: spacing.base + ALTURA_DA_BARRA,
+    });
+  });
+
+  it('sem scroll: o conteúdo termina acima da barra', async () => {
+    await render(
+      <NaAba>
+        <Screen>
+          <Text>Conteúdo</Text>
+        </Screen>
+      </NaAba>,
+    );
+
+    expect(estiloDoConteudo()).toMatchObject({ paddingBottom: spacing.lg + ALTURA_DA_BARRA });
+  });
+
+  it('list: sem respiro embaixo, a FlatList vai até o fim e passa por trás da barra', async () => {
+    await render(
+      <NaAba>
+        <Screen list>
+          <Text>Conteúdo</Text>
+        </Screen>
+      </NaAba>,
+    );
+
+    expect(estiloDoConteudo()).toMatchObject({ paddingBottom: 0 });
+  });
+
+  it('useAlturaDaTabBar: a altura da barra na aba e 0 fora dela', async () => {
+    function Altura() {
+      return <Text>{`altura ${useAlturaDaTabBar()}`}</Text>;
+    }
+
+    await render(
+      <NaAba>
+        <Altura />
+      </NaAba>,
+    );
+    expect(screen.getByText(`altura ${ALTURA_DA_BARRA}`)).toBeOnTheScreen();
+
+    await render(<Altura />);
+    expect(screen.getByText('altura 0')).toBeOnTheScreen();
+  });
+
+  it('fora das abas nada muda: protege as 4 bordas e o fim do scroll fica só com o respiro da tela', async () => {
+    await render(
+      <Screen scroll>
+        <Text>Conteúdo</Text>
+      </Screen>,
+    );
+
+    expect(bordasProtegidas()).toEqual(['top', 'right', 'bottom', 'left']);
+    const conteudo = StyleSheet.flatten(porTipo(ScrollView).props.contentContainerStyle);
+    expect(conteudo).toMatchObject({ paddingVertical: spacing.lg });
+    expect(conteudo?.paddingBottom).toBeUndefined();
   });
 });

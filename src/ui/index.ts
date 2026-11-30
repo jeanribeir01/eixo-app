@@ -31,7 +31,7 @@ export { ListSection } from './ListSection';
 export { Logo, type LogoProps } from './Logo';
 export { MensagemErro } from './MensagemErro';
 export { OpcaoSelecionavel } from './OpcaoSelecionavel';
-export { Screen, ScreenColumn, useScreenColumn } from './Screen';
+export { Screen, ScreenColumn, useAlturaDaTabBar, useScreenColumn } from './Screen';
 export { Select, type SelectOption, type SelectProps } from './Select';
 export { Skeleton, type SkeletonProps } from './Skeleton';
 export { Snackbar, type SnackbarProps, type SnackbarTone } from './Snackbar';
