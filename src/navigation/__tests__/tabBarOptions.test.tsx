@@ -40,8 +40,17 @@ describe('tabBarOptions (NAV-01)', () => {
 
 // Barra flutuante: pílula solta das bordas, sem cobrir o conteúdo da tela.
 describe('tab bar flutuante', () => {
-  it('a faixa da barra é canvas e sem borda: só a pílula aparece', () => {
-    expect(estiloDaBarra()).toMatchObject({ backgroundColor: colors.canvas, borderTopWidth: 0, elevation: 0 });
+  it('fica por cima da tela com a faixa transparente: só a pílula é opaca', () => {
+    expect(estiloDaBarra()).toMatchObject({
+      position: 'absolute',
+      backgroundColor: 'transparent',
+      borderTopWidth: 0,
+      elevation: 0,
+    });
+  });
+
+  it('some com o teclado aberto, para não subir por cima dos campos', () => {
+    expect(criarTabBarOptions({ insets: SEM_INSET, larguraJanela: CELULAR }).tabBarHideOnKeyboard).toBe(true);
   });
 
   it('não descola de baixo com inset 0 (barra de gestos oculta): respiro mínimo de spacing.base', () => {

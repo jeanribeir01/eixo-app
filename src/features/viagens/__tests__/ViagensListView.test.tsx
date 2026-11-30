@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
+import { BottomTabBarHeightContext } from 'expo-router/tabs';
 import { FlatList, RefreshControl, StyleSheet, useWindowDimensions } from 'react-native';
 
 import { porTipo } from '@/testing/componentes';
@@ -361,6 +362,21 @@ describe('ViagensListView', () => {
     expect(mockListar).toHaveBeenCalledTimes(2);
     expect(await screen.findByText('BRA2E19 · São Paulo → Campinas')).toBeOnTheScreen();
     expect(screen.queryByText('XYZ9K88 · São Paulo → Ribeirão Preto')).not.toBeOnTheScreen();
+  });
+
+  it('na aba do gestor, o fim da lista reserva o FAB e a tab bar flutuante', async () => {
+    jest.spyOn(repo, 'listarViagens').mockResolvedValue({ ok: true, data: mockViagens });
+
+    await render(
+      <BottomTabBarHeightContext.Provider value={88}>
+        <ViagensListView />
+      </BottomTabBarHeightContext.Provider>,
+    );
+    await screen.findByText('BRA2E19 · São Paulo → Campinas');
+
+    expect(StyleSheet.flatten(porTipo(FlatList).props.contentContainerStyle)).toMatchObject({
+      paddingBottom: FAB_ALTURA_RESERVADA + 88,
+    });
   });
 
   describe('ViagensListView — tablet (EIX-94)', () => {

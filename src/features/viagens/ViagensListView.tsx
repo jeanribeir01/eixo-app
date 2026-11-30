@@ -25,6 +25,7 @@ import {
   TituloSecao,
   colors,
   spacing,
+  useAlturaDaTabBar,
   useScreenColumn,
 } from '@/ui';
 
@@ -58,6 +59,13 @@ export function ViagensListView({ underHeader = false }: ViagensListViewProps) {
 
   const [filtroStatus, setFiltroStatus] = useState<FiltroStatus>('Todos');
   const coluna = useScreenColumn();
+  // Na aba (gestor), a lista rola por trás da tab bar flutuante: o fim reserva o FAB e a barra.
+  // Aberta pela Frota (underHeader) não há tab bar e a altura vem 0.
+  const alturaDaTabBar = useAlturaDaTabBar();
+  const fimDaLista = useMemo(
+    () => ({ paddingBottom: FAB_ALTURA_RESERVADA + alturaDaTabBar }),
+    [alturaDaTabBar],
+  );
   const sincronizando = useSyncStore((state) => state.sincronizando);
   const ultimaSincronizacaoEm = useSyncStore((state) => state.ultimaSincronizacaoEm);
 
@@ -183,7 +191,7 @@ export function ViagensListView({ underHeader = false }: ViagensListViewProps) {
           data={linhas}
           keyExtractor={chaveDaLinha}
           style={styles.lista}
-          contentContainerStyle={[coluna, styles.conteudoLista]}
+          contentContainerStyle={[coluna, fimDaLista]}
           ListHeaderComponent={cabecalho}
           ListHeaderComponentStyle={styles.cabecalhoLista}
           refreshControl={
@@ -308,10 +316,6 @@ const LinhaDaViagem = memo(function LinhaDaViagem({ viagem }: { viagem: ViagemDe
 const styles = StyleSheet.create({
   lista: {
     flex: 1,
-  },
-  // O Screen só reserva o espaço do FAB quando ele mesmo rola; aqui quem rola é a FlatList.
-  conteudoLista: {
-    paddingBottom: FAB_ALTURA_RESERVADA,
   },
   cabecalhoLista: {
     paddingBottom: spacing.sm,

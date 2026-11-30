@@ -9,10 +9,10 @@ import { colors, controlHeight, fontFamily, indicatorSize, layout, radius, shado
 // Tab bar flutuante (DESIGN_CYAN §7 Navegação): uma pílula `surface` com borda hairline, solta das
 // bordas da tela. O ícone de cada aba é definido no layout das abas, a partir do menu.
 //
-// Por que a barra continua no fluxo do layout (e não `position: 'absolute'` por cima da tela):
-// assim a tela termina onde a barra começa, e nada fica escondido atrás dela — nem a última linha da
-// lista, nem o FAB, nem o Snackbar, que moram dentro do Screen. A "flutuação" é só visual: a faixa da
-// barra tem fundo `canvas` (igual ao da tela) e a pílula branca é desenhada dentro dela, com respiro.
+// A barra fica por cima da tela (`position: 'absolute'`) e a faixa em volta da pílula é transparente:
+// o conteúdo rola por trás e aparece dos lados e embaixo dela. Só a pílula é opaca.
+// Para nada ficar escondido atrás dela, o Screen lê a altura da barra (BottomTabBarHeightContext) e
+// reserva esse espaço no fim da rolagem e embaixo do FAB e do Snackbar.
 
 // Altura da pílula: ícone (30) + rótulo (16) cabem com folga, e o alvo de toque passa de 44.
 export const ALTURA_DA_PILULA = controlHeight + spacing.base;
@@ -41,18 +41,24 @@ export function criarTabBarOptions({ insets, larguraJanela }: Medidas): BottomTa
   return {
     headerShown: false,
     sceneStyle: { backgroundColor: colors.canvas },
-    // A faixa inteira da barra é canvas e sem borda; o padding coloca as abas dentro da pílula.
-    // A altura é explícita para o navegador saber o tamanho real (useBottomTabBarHeight).
+    // A faixa da barra é transparente e sem borda; o padding coloca as abas dentro da pílula.
+    // A altura é explícita para o navegador saber o tamanho real e repassar às telas
+    // (BottomTabBarHeightContext), que reservam esse espaço.
     tabBarStyle: {
+      position: 'absolute',
       height: spacing.sm + ALTURA_DA_PILULA + baixo,
       paddingTop: spacing.sm,
       paddingBottom: baixo,
       paddingHorizontal: lados,
-      backgroundColor: colors.canvas,
+      // Não é cor de marca: é a ausência de fundo, para o conteúdo aparecer em volta da pílula.
+      backgroundColor: 'transparent',
       borderTopWidth: 0,
       // O navegador põe elevation 8 na barra; a sombra agora é só da pílula.
       elevation: 0,
     },
+    // Com a barra por cima da tela, o teclado a empurraria para cima dos campos: ela some enquanto ele
+    // está aberto.
+    tabBarHideOnKeyboard: true,
     tabBarBackground: () => <PilulaDaTabBar baixo={baixo} lados={lados} />,
     tabBarActiveTintColor: colors.textPrimary,
     tabBarInactiveTintColor: colors.textBody,
